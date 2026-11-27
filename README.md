@@ -4,7 +4,7 @@ Semptomlarınızı girdiğinizde olası hastalıkları, modern tıp yaklaşımı
 
 ## Kullanım
 1. Klasörü bilgisayarınıza / telefonunuza indirin.
-2. `index.html` dosyasını herhangi bir tarayıcıda açın (Chrome, Firefox, Safari, Edge). Kurulum veya internet gerekmez.
+2. `index.html` dosyasını herhangi bir tarayıcıda açın (Chrome, Firefox, Safari, Edge). Kurulum veya internet gerekmez. Telefona tek dosya aktarmak için `semptom-rehberi-tek-dosya.html` kullanılabilir.
 3. Semptomları üç yoldan girebilirsiniz:
    - Arama kutusuna yazıp öneriden seçerek (ok tuşları + Enter),
    - Şikâyetinizi cümle olarak yazıp **"Metinden semptomları bul"** düğmesiyle,
