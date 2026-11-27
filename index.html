@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semptom Rehberi</title>
+<style>
+:root{--bg:#f6f7f4;--kart:#fff;--yazi:#1d2621;--muted:#66736b;--cizgi:#dde3dc;--ana:#2f7d5b;--ana2:#e6f2ec;--a1:#2f7d5b;--a2:#b7791f;--a3:#c53030;--a3bg:#fdecec}
+@media (prefers-color-scheme:dark){:root{--bg:#121714;--kart:#1b221e;--yazi:#e4ebe6;--muted:#93a199;--cizgi:#2c3630;--ana:#5cc495;--ana2:#20342a;--a1:#5cc495;--a2:#e8b04f;--a3:#ff7070;--a3bg:#3a1c1c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--yazi);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:960px;margin:0 auto;padding:16px}
+header h1{margin:8px 0 0;font-size:1.6rem}
+.muted{color:var(--muted)}.small{font-size:.9rem}
+.feragat{background:var(--a3bg);border-left:4px solid var(--a3);padding:10px 14px;border-radius:8px;font-size:.92rem;margin:12px 0}
+.sekmeler{display:flex;gap:8px;margin:16px 0}
+.sekme{flex:1;padding:10px;border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);border-radius:10px;font-size:1rem;cursor:pointer}
+.sekme.on{background:var(--ana);color:#fff;border-color:var(--ana)}
+.kutu{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:14px;margin-bottom:14px}
+.kutu h2{font-size:1.1rem;margin:0 0 10px}
+input,textarea{width:100%;padding:11px 12px;font-size:1rem;border:1px solid var(--cizgi);border-radius:10px;background:var(--bg);color:var(--yazi)}
+textarea{min-height:70px;resize:vertical;font-family:inherit}
+.arama{position:relative}
+#oneri{position:absolute;left:0;right:0;top:100%;z-index:5;list-style:none;margin:4px 0 0;padding:4px;background:var(--kart);border:1px solid var(--cizgi);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+#oneri li{padding:8px 10px;border-radius:8px;cursor:pointer}
+#oneri li.akt,#oneri li:hover{background:var(--ana2)}
+.btn{padding:9px 14px;border-radius:10px;border:1px solid var(--ana);background:var(--ana);color:#fff;font-size:.95rem;cursor:pointer;margin-top:8px}
+.btn.ikincil{background:transparent;color:var(--ana)}
+.chips,#secililer{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:6px 11px;border-radius:999px;border:1px solid var(--cizgi);background:var(--bg);color:var(--yazi);font-size:.9rem;cursor:pointer}
+.chip.on{background:var(--ana);border-color:var(--ana);color:#fff}
+details.kat{border-top:1px solid var(--cizgi);padding:8px 0}
+details.kat summary{cursor:pointer;font-weight:600}
+details.kat .chips{margin-top:8px}
+#acilUyari{background:var(--a3);color:#fff;padding:12px 14px;border-radius:10px;font-weight:600;margin-bottom:12px}
+details.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;margin-bottom:10px;overflow:hidden}
+details.kart.acil{border-color:var(--a3)}
+details.kart summary{padding:12px 14px;cursor:pointer;list-style:none}
+details.kart summary::-webkit-details-marker{display:none}
+.bas{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bas h3{margin:0;font-size:1.08rem}
+.rozet{font-size:.78rem;padding:3px 9px;border-radius:999px;color:#fff;white-space:nowrap}
+.rozet.a1{background:var(--a1)}.rozet.a2{background:var(--a2)}.rozet.a3{background:var(--a3)}
+.bar{height:6px;background:var(--cizgi);border-radius:4px;margin:8px 0 4px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--ana)}
+.es{margin:0;font-size:.85rem;color:var(--muted)}
+.icerik{padding:0 14px 14px;border-top:1px solid var(--cizgi)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.grid section{background:var(--bg);border-radius:10px;padding:10px 12px}
+.grid h4{margin:2px 0 6px}
+.grid ul{margin:4px 0;padding-left:18px}.grid p{margin:4px 0}
+.uyari{background:var(--a3bg);padding:10px 12px;border-radius:8px;margin:12px 0 0}
+footer{font-size:.85rem;color:var(--muted);text-align:center;padding:20px 0}
+@media print{.sekmeler,.arama,#metinKutu,#katKutu,.btn,header .feragat+p{display:none!important}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>🌿 Semptom Rehberi</h1>
+  <p class="muted" id="istatistik"></p>
+  <div class="feragat"><b>Önemli:</b> Bu program yalnızca bilgilendirme amaçlıdır; tıbbi tanı koymaz ve doktor muayenesinin yerine geçmez. Bitkisel ürünler ilaçlarla etkileşebilir; gebelik, emzirme, çocuklar ve kronik hastalıklarda mutlaka doktor/eczacıya danışın. Acil durumda <b>112</b>'yi arayın.</div>
+</header>
+
+<div class="sekmeler">
+  <button class="sekme on" data-panel="pSemptom">Semptom Analizi</button>
+  <button class="sekme" data-panel="pAns">Hastalık Ansiklopedisi</button>
+</div>
+
+<div id="pSemptom" class="panel">
+  <div class="kutu">
+    <h2>1. Semptom ekleyin</h2>
+    <div class="arama">
+      <input id="ara" placeholder="Semptom yazın: örn. öksürük, baş ağrısı, ishal…" autocomplete="off">
+      <ul id="oneri" hidden></ul>
+    </div>
+    <div id="metinKutu" style="margin-top:12px">
+      <textarea id="metin" placeholder="…veya şikâyetinizi cümle olarak yazın: &quot;3 gündür ateşim var, boğazım ağrıyor ve öksürüyorum&quot;"></textarea>
+      <button class="btn" id="metinBtn">Metinden semptomları bul</button>
+      <span id="metinBilgi" class="muted small"></span>
+    </div>
+  </div>
+
+  <div class="kutu">
+    <h2>2. Seçili semptomlar</h2>
+    <div id="secililer"></div>
+    <button class="btn ikincil" id="temizle">Temizle</button>
+    <button class="btn ikincil" id="yazdir">Yazdır / PDF</button>
+  </div>
+
+  <div class="kutu" id="katKutu">
+    <h2>Kategoriye göre seç</h2>
+    <div id="kategoriler"></div>
+  </div>
+
+  <h2 id="sonucBaslik" hidden>3. Olası durumlar</h2>
+  <div id="acilUyari" hidden>🚨 Semptomlarınız acil bir durumla uyumlu olabilir. Lütfen beklemeden 112'yi arayın veya en yakın acil servise gidin.</div>
+  <div id="sonuclar"></div>
+</div>
+
+<div id="pAns" class="panel" hidden>
+  <div class="kutu"><input id="ansAra" placeholder="Hastalık, kategori veya bitki ara (örn. zencefil, migren, Cilt)…"></div>
+  <div id="ansListe"></div>
+</div>
+
+<footer>İnternet bağlantısı gerektirmez · Veriler bu klasördeki <code>js/</code> dosyalarındadır ve genişletilebilir.</footer>
+</main>
+<script src="js/semptomlar.js"></script>
+<script src="js/hastaliklar1.js"></script>
+<script src="js/hastaliklar2.js"></script>
+<script src="js/hastaliklar3.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
