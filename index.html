@@ -5,21 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Semptom Rehberi</title>
 <style>
-:root{--bg:#f6f7f4;--kart:#fff;--yazi:#1d2621;--muted:#66736b;--cizgi:#dde3dc;--ana:#2f7d5b;--ana2:#e6f2ec;--a1:#2f7d5b;--a2:#b7791f;--a3:#c53030;--a3bg:#fdecec}
-@media (prefers-color-scheme:dark){:root{--bg:#121714;--kart:#1b221e;--yazi:#e4ebe6;--muted:#93a199;--cizgi:#2c3630;--ana:#5cc495;--ana2:#20342a;--a1:#5cc495;--a2:#e8b04f;--a3:#ff7070;--a3bg:#3a1c1c}}
+:root{--bg:#f6f7f4;--kart:#fff;--yazi:#1d2621;--muted:#66736b;--cizgi:#dde3dc;--ana:#2f7d5b;--ana2:#e6f2ec;--a1:#2f7d5b;--a2:#b7791f;--a3:#c53030;--a3bg:#fdecec;--bilgi:#eef3fb;--bilgiK:#3b6fb6}
+@media (prefers-color-scheme:dark){:root{--bg:#121714;--kart:#1b221e;--yazi:#e4ebe6;--muted:#93a199;--cizgi:#2c3630;--ana:#5cc495;--ana2:#20342a;--a1:#3f9f74;--a2:#b98a2e;--a3:#d94c4c;--a3bg:#3a1c1c;--bilgi:#1b2636;--bilgiK:#7aa7e6}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--yazi);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:960px;margin:0 auto;padding:16px}
+main{max-width:1000px;margin:0 auto;padding:16px}
 header h1{margin:8px 0 0;font-size:1.6rem}
-.muted{color:var(--muted)}.small{font-size:.9rem}
+.muted{color:var(--muted)}.small{font-size:.88rem}
 .feragat{background:var(--a3bg);border-left:4px solid var(--a3);padding:10px 14px;border-radius:8px;font-size:.92rem;margin:12px 0}
-.sekmeler{display:flex;gap:8px;margin:16px 0}
-.sekme{flex:1;padding:10px;border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);border-radius:10px;font-size:1rem;cursor:pointer}
+.sekmeler{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.sekme{flex:1;min-width:120px;padding:10px;border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);border-radius:10px;font-size:.98rem;cursor:pointer}
 .sekme.on{background:var(--ana);color:#fff;border-color:var(--ana)}
 .kutu{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:14px;margin-bottom:14px}
-.kutu h2{font-size:1.1rem;margin:0 0 10px}
-input,textarea{width:100%;padding:11px 12px;font-size:1rem;border:1px solid var(--cizgi);border-radius:10px;background:var(--bg);color:var(--yazi)}
-textarea{min-height:70px;resize:vertical;font-family:inherit}
+.kutu h2{font-size:1.08rem;margin:0 0 10px}
+input,textarea,select{width:100%;padding:11px 12px;font-size:1rem;border:1px solid var(--cizgi);border-radius:10px;background:var(--bg);color:var(--yazi);font-family:inherit}
+textarea{min-height:70px;resize:vertical}
+.profil{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end}
+.profil label{font-size:.85rem;color:var(--muted);display:block}
+.profil .onay{display:flex;gap:8px;align-items:center;padding:11px 0;color:var(--yazi);font-size:.95rem}
+.profil .onay input{width:auto}
+#profilUyari{background:var(--bilgi);border-left:4px solid var(--bilgiK);border-radius:8px;padding:4px 12px;margin-top:12px;font-size:.92rem}
 .arama{position:relative}
 #oneri{position:absolute;left:0;right:0;top:100%;z-index:5;list-style:none;margin:4px 0 0;padding:4px;background:var(--kart);border:1px solid var(--cizgi);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.15)}
 #oneri li{padding:8px 10px;border-radius:8px;cursor:pointer}
@@ -27,31 +32,45 @@ textarea{min-height:70px;resize:vertical;font-family:inherit}
 .btn{padding:9px 14px;border-radius:10px;border:1px solid var(--ana);background:var(--ana);color:#fff;font-size:.95rem;cursor:pointer;margin-top:8px}
 .btn.ikincil{background:transparent;color:var(--ana)}
 .chips,#secililer{display:flex;flex-wrap:wrap;gap:6px}
-.chip{padding:6px 11px;border-radius:999px;border:1px solid var(--cizgi);background:var(--bg);color:var(--yazi);font-size:.9rem;cursor:pointer}
+.chip{padding:6px 11px;border-radius:999px;border:1px solid var(--cizgi);background:var(--bg);color:var(--yazi);font-size:.9rem;cursor:pointer;font-family:inherit}
 .chip.on{background:var(--ana);border-color:var(--ana);color:#fff}
+.chip.mini{font-size:.82rem;padding:4px 9px}
 details.kat{border-top:1px solid var(--cizgi);padding:8px 0}
 details.kat summary{cursor:pointer;font-weight:600}
 details.kat .chips{margin-top:8px}
 #acilUyari{background:var(--a3);color:#fff;padding:12px 14px;border-radius:10px;font-weight:600;margin-bottom:12px}
+#daralt{background:var(--ana2);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+#daralt p{margin:0 0 8px}
 details.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;margin-bottom:10px;overflow:hidden}
-details.kart.acil{border-color:var(--a3)}
+details.kart.acil{border-color:var(--a3);border-width:2px}
 details.kart summary{padding:12px 14px;cursor:pointer;list-style:none}
 details.kart summary::-webkit-details-marker{display:none}
 .bas{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.bas h3{margin:0;font-size:1.08rem}
-.rozet{font-size:.78rem;padding:3px 9px;border-radius:999px;color:#fff;white-space:nowrap}
-.rozet.a1{background:var(--a1)}.rozet.a2{background:var(--a2)}.rozet.a3{background:var(--a3)}
+.bas h3{margin:0;font-size:1.06rem}
+.kat-etiket{margin:2px 0 0;font-size:.8rem;color:var(--muted)}
+.rozet{font-size:.76rem;padding:3px 9px;border-radius:999px;color:#fff;white-space:nowrap}
+.rozet.a1,.rozet.g1{background:var(--a1)}.rozet.a2,.rozet.g2{background:var(--a2)}.rozet.a3,.rozet.g3{background:var(--a3)}
 .bar{height:6px;background:var(--cizgi);border-radius:4px;margin:8px 0 4px;overflow:hidden}
 .bar span{display:block;height:100%;background:var(--ana)}
 .es{margin:0;font-size:.85rem;color:var(--muted)}
 .icerik{padding:0 14px 14px;border-top:1px solid var(--cizgi)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.sor{background:var(--ana2);border-radius:10px;padding:10px 12px;margin:10px 0}
+.sor .chips{margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
 .grid section{background:var(--bg);border-radius:10px;padding:10px 12px}
 .grid h4{margin:2px 0 6px}
 .grid ul{margin:4px 0;padding-left:18px}.grid p{margin:4px 0}
+.ok{color:var(--a1)}.no{color:var(--a3)}
+.bitki-link{border:1px solid var(--bilgiK);color:var(--bilgiK);background:transparent;border-radius:999px;font-size:.75rem;padding:1px 7px;cursor:pointer;margin:1px 2px;font-family:inherit}
+.bitki-link.gebe-yok{border-color:var(--a3);color:var(--a3)}
 .uyari{background:var(--a3bg);padding:10px 12px;border-radius:8px;margin:12px 0 0}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:flex;align-items:flex-start;justify-content:center;padding:40px 12px;overflow:auto}
+#modal[hidden]{display:none}
+#modal .govde{background:var(--kart);border-radius:14px;max-width:760px;width:100%;padding:8px;position:relative}
+#modalKapat{position:absolute;right:10px;top:8px;z-index:2;border:0;background:var(--bg);color:var(--yazi);width:34px;height:34px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+#modal details.kart{border:0;margin:0}
 footer{font-size:.85rem;color:var(--muted);text-align:center;padding:20px 0}
-@media print{.sekmeler,.arama,#metinKutu,#katKutu,.btn,header .feragat+p{display:none!important}body{background:#fff;color:#000}}
+@media print{.sekmeler,.arama,#metinKutu,#katKutu,#profilKutu,#daralt,.btn,.sor,.bitki-link{display:none!important}body{background:#fff;color:#000}}
 </style>
 </head>
 <body>
@@ -63,11 +82,24 @@ footer{font-size:.85rem;color:var(--muted);text-align:center;padding:20px 0}
 </header>
 
 <div class="sekmeler">
-  <button class="sekme on" data-panel="pSemptom">Semptom Analizi</button>
-  <button class="sekme" data-panel="pAns">Hastalık Ansiklopedisi</button>
+  <button class="sekme on" data-panel="pSemptom">🩺 Semptom Analizi</button>
+  <button class="sekme" data-panel="pAns">📚 Hastalık Ansiklopedisi</button>
+  <button class="sekme" data-panel="pBitki">🌿 Bitki Rehberi</button>
 </div>
 
 <div id="pSemptom" class="panel">
+  <div class="kutu" id="profilKutu">
+    <h2>Profil <span class="muted small">(önerileri kişiselleştirir)</span></h2>
+    <div class="profil">
+      <div><label for="pYas">Yaş grubu</label>
+        <select id="pYas"><option value="cocuk">Çocuk (0–12)</option><option value="yetiskin" selected>Yetişkin (13–64)</option><option value="yasli">65 yaş üstü</option></select></div>
+      <div><label for="pCins">Cinsiyet</label>
+        <select id="pCins"><option value="">Belirtmek istemiyorum</option><option value="k">Kadın</option><option value="e">Erkek</option></select></div>
+      <div id="pGebeKutu"><label class="onay"><input type="checkbox" id="pGebe"> Gebe / emziriyorum</label></div>
+    </div>
+    <div id="profilUyari" hidden></div>
+  </div>
+
   <div class="kutu">
     <h2>1. Semptom ekleyin</h2>
     <div class="arama">
@@ -95,20 +127,46 @@ footer{font-size:.85rem;color:var(--muted);text-align:center;padding:20px 0}
 
   <h2 id="sonucBaslik" hidden>3. Olası durumlar</h2>
   <div id="acilUyari" hidden>🚨 Semptomlarınız acil bir durumla uyumlu olabilir. Lütfen beklemeden 112'yi arayın veya en yakın acil servise gidin.</div>
+  <div id="daralt" hidden><p><b>🎯 Sonuçları daraltın:</b> Aşağıdakilerden sizde olan var mı?</p><div class="chips" id="daraltChips"></div></div>
   <div id="sonuclar"></div>
 </div>
 
 <div id="pAns" class="panel" hidden>
-  <div class="kutu"><input id="ansAra" placeholder="Hastalık, kategori veya bitki ara (örn. zencefil, migren, Cilt)…"></div>
+  <div class="kutu">
+    <input id="ansAra" placeholder="Hastalık, neden veya bitki ara (örn. zencefil, migren, H. pylori)…">
+    <div class="chips" id="ansKat" style="margin-top:10px"></div>
+    <p class="muted small" id="ansSay" style="margin:8px 0 0"></p>
+  </div>
   <div id="ansListe"></div>
 </div>
 
-<footer>İnternet bağlantısı gerektirmez · Veriler bu klasördeki <code>js/</code> dosyalarındadır ve genişletilebilir.</footer>
+<div id="pBitki" class="panel" hidden>
+  <div class="kutu">
+    <input id="bitkiAra" placeholder="Bitki, Latince ad veya etki ara (örn. uyku, Ginseng, mide)…">
+    <p class="muted small" style="margin:8px 0 0">Her bitki için kullanım şekli, genel doz, yan etkiler, ilaç etkileşimleri ve gebelik güvenliği.</p>
+  </div>
+  <div id="bitkiListe"></div>
+</div>
+
+<div id="modal" hidden><div class="govde"><button id="modalKapat" aria-label="Kapat">✕</button><div id="modalIcerik"></div></div></div>
+
+<footer>İnternet bağlantısı gerektirmez · Veriler <code>js/</code> klasöründedir ve genişletilebilir.</footer>
 </main>
 <script src="js/semptomlar.js"></script>
+<script src="js/semptomlar2.js"></script>
 <script src="js/hastaliklar1.js"></script>
 <script src="js/hastaliklar2.js"></script>
 <script src="js/hastaliklar3.js"></script>
+<script src="js/hastaliklar4.js"></script>
+<script src="js/hastaliklar5.js"></script>
+<script src="js/hastaliklar6.js"></script>
+<script src="js/hastaliklar7.js"></script>
+<script src="js/hastaliklar8.js"></script>
+<script src="js/hastaliklar9.js"></script>
+<script src="js/detaylar1.js"></script>
+<script src="js/detaylar2.js"></script>
+<script src="js/detaylar3.js"></script>
+<script src="js/bitkiler.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

@@ -161,7 +161,7 @@ window.HASTALIKLAR = (window.HASTALIKLAR || []).concat([
   uyari: "Ateş + taş ağrısı, idrar yapamama veya tek böbrek varlığında ACİL'e gidin."
 },
 {
-  ad: "Adet sancısı (Dismenore)", kat: "Kadın sağlığı", aciliyet: 1,
+  ad: "Adet sancısı (Dismenore)", kat: "Kadın sağlığı", aciliyet: 1, cins: "k",
   anahtar: ["adet_agrisi"],
   sem: ["karin_agrisi", "bel_agrisi", "bulanti", "bas_agrisi", "ishal", "yorgunluk"],
   aciklama: "Adet döneminde alt karında kramp tarzı ağrı. Şiddetliyse endometriozis araştırılmalı.",
@@ -171,7 +171,7 @@ window.HASTALIKLAR = (window.HASTALIKLAR || []).concat([
   uyari: "Ağrı ani ve çok şiddetli, adet gecikmesi ile birlikte ise dış gebelik olabilir – ACİL."
 },
 {
-  ad: "Menopoz belirtileri", kat: "Kadın sağlığı", aciliyet: 1,
+  ad: "Menopoz belirtileri", kat: "Kadın sağlığı", aciliyet: 1, cins: "k",
   anahtar: ["sicak_basmasi"],
   sem: ["terleme", "uykusuzluk", "adet_duzensiz", "kaygi", "mutsuzluk", "carpinti", "eklem_agrisi"],
   aciklama: "Östrojen azalmasına bağlı sıcak basmaları, gece terlemesi, uyku ve duygu durum değişiklikleri.",
@@ -181,7 +181,7 @@ window.HASTALIKLAR = (window.HASTALIKLAR || []).concat([
   uyari: "Menopoz sonrası vajinal kanama mutlaka doktora danışılmalıdır."
 },
 {
-  ad: "Vajinal mantar enfeksiyonu (Kandidiyaz)", kat: "Kadın sağlığı", aciliyet: 1,
+  ad: "Vajinal mantar enfeksiyonu (Kandidiyaz)", kat: "Kadın sağlığı", aciliyet: 1, cins: "k",
   anahtar: ["vajinal_akinti"],
   sem: ["kasinti", "idrarda_yanma"],
   aciklama: "Peynir kesiği görünümlü akıntı, kaşıntı ve yanma.",
