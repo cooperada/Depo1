@@ -9,6 +9,7 @@ Semptomlarınızı girdiğinizde olası hastalıkları; nedenleri, risk faktörl
 4. Sonuçlar uyum yüzdesine göre sıralanır. **"Sonuçları daraltın"** ve **"Sizde bunlar da var mı?"** önerileriyle tek dokunuşla semptom ekleyip olasılıkları netleştirin.
 5. Bitki adlarının yanındaki **ℹ️** düğmesi o bitkinin kullanım şekli, doz, yan etki ve ilaç etkileşimlerini açar.
 6. **Hastalık Ansiklopedisi** (kategori filtresi + arama) ve **Bitki Rehberi** sekmeleri bağımsız da kullanılabilir.
+7. **📖 WikiMed** sekmesi: Türkçe Vikipedi'de makalesi olan yüzlerce hastalığı ad, ICD kodu (ör. `J45`), İngilizce ad, belirti, ilaç veya uzmanlık dalına göre arayın; ICD-10 bölümlerine göre süzün. Hastalık kartlarında da ICD-10/ICD-11 kodu, başvurulacak uzmanlık dalı ve Vikipedi bağlantısı gösterilir.
 
 ## İçerik
 - **134 hastalık**, **161 semptom** (eş anlamlılarıyla), **69 bitki/yöntem monografisi**
@@ -23,7 +24,21 @@ Semptomlarınızı girdiğinizde olası hastalıkları; nedenleri, risk faktörl
 | `js/hastaliklar1-9.js` | Hastalık kayıtları (`anahtar` semptomlar 3 puan, `sem` 1 puan) |
 | `js/detaylar1-3.js` | İlk 53 hastalığın neden/risk/tanı/korunma/beslenme/akupunktur ekleri |
 | `js/bitkiler.js` | Bitki monografileri |
+| `js/wikimed.js` | WikiMed verisi (otomatik üretilir) |
+| `tools/wikidata_cek.py`, `tools/wikidata_bitki.py` | Wikidata'dan veri çekme (SPARQL) |
+| `tools/eslestir.js`, `tools/elle_eslesme.json` | Uygulama hastalıklarını Wikidata kayıtlarıyla eşleştirme |
+| `tools/wikimed_derle.js` | `js/wikimed.js` dosyasını üretir |
 | `js/app.js` | Eşleştirme, puanlama ve arayüz mantığı |
+
+## WikiMed verisini güncelleme
+İnternet bağlantısı olan bir bilgisayarda:
+```
+python3 tools/wikidata_cek.py      # hastalıklar
+python3 tools/wikidata_bitki.py    # bitkiler
+node tools/eslestir.js             # eşleştirme (eksikler elle_eslesme.json ile tamamlanır)
+node tools/wikimed_derle.js        # js/wikimed.js üretilir
+```
+Ardından tek dosya sürümü yeniden üretilebilir. Veri kaynağı: [Wikidata](https://www.wikidata.org) (CC0) ve Türkçe Vikipedi makale bağlantıları.
 
 ## ⚠️ Feragat
 Bu program yalnızca bilgilendirme amaçlıdır, tıbbi tanı koymaz ve doktor muayenesinin yerine geçmez. Bitkisel ürünler ilaçlarla etkileşebilir; gebelik, emzirme, çocuklar ve kronik hastalıklarda mutlaka doktor/eczacıya danışın. Acil durumlarda **112**'yi arayın.

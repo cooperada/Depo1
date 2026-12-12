@@ -14,7 +14,7 @@ header h1{margin:8px 0 0;font-size:1.6rem}
 .muted{color:var(--muted)}.small{font-size:.88rem}
 .feragat{background:var(--a3bg);border-left:4px solid var(--a3);padding:10px 14px;border-radius:8px;font-size:.92rem;margin:12px 0}
 .sekmeler{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
-.sekme{flex:1;min-width:120px;padding:10px;border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);border-radius:10px;font-size:.98rem;cursor:pointer}
+.sekme{flex:1 1 calc(50% - 8px);min-width:120px;padding:10px;border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);border-radius:10px;font-size:.98rem;cursor:pointer}
 .sekme.on{background:var(--ana);color:#fff;border-color:var(--ana)}
 .kutu{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:14px;margin-bottom:14px}
 .kutu h2{font-size:1.08rem;margin:0 0 10px}
@@ -69,6 +69,15 @@ details.kart summary::-webkit-details-marker{display:none}
 #modal .govde{background:var(--kart);border-radius:14px;max-width:760px;width:100%;padding:8px;position:relative}
 #modalKapat{position:absolute;right:10px;top:8px;z-index:2;border:0;background:var(--bg);color:var(--yazi);width:34px;height:34px;border-radius:50%;font-size:1.1rem;cursor:pointer}
 #modal details.kart{border:0;margin:0}
+.wikimed{grid-column:1/-1;border-left:4px solid var(--bilgiK)}
+.etiketler{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 6px}
+.etiketler span{background:var(--kart);border:1px solid var(--cizgi);border-radius:6px;padding:1px 7px;font-size:.82rem}
+.kodlar{font-size:.88rem;font-family:ui-monospace,Menlo,Consolas,monospace}
+.kaynak{margin-top:8px;font-size:.85rem}
+a.viki{color:var(--bilgiK);font-weight:600;text-decoration:none}
+.rozet.kod{background:var(--bilgiK);font-family:ui-monospace,Menlo,monospace}
+details.kart.wm .icerik{padding-top:8px}
+.ic-isaret{font-size:.9rem}
 footer{font-size:.85rem;color:var(--muted);text-align:center;padding:20px 0}
 @media print{.sekmeler,.arama,#metinKutu,#katKutu,#profilKutu,#daralt,.btn,.sor,.bitki-link{display:none!important}body{background:#fff;color:#000}}
 </style>
@@ -85,6 +94,7 @@ footer{font-size:.85rem;color:var(--muted);text-align:center;padding:20px 0}
   <button class="sekme on" data-panel="pSemptom">🩺 Semptom Analizi</button>
   <button class="sekme" data-panel="pAns">📚 Hastalık Ansiklopedisi</button>
   <button class="sekme" data-panel="pBitki">🌿 Bitki Rehberi</button>
+  <button class="sekme" data-panel="pWiki">📖 WikiMed</button>
 </div>
 
 <div id="pSemptom" class="panel">
@@ -148,6 +158,15 @@ footer{font-size:.85rem;color:var(--muted);text-align:center;padding:20px 0}
   <div id="bitkiListe"></div>
 </div>
 
+<div id="pWiki" class="panel" hidden>
+  <div class="kutu">
+    <input id="wmAra" placeholder="Hastalık adı, ICD kodu (J45), İngilizce ad, belirti, ilaç veya uzmanlık dalı ara…">
+    <select id="wmBolum" style="margin-top:10px"></select>
+    <p class="muted small" style="margin:8px 0 0"><span id="wmSay"></span> · Türkçe Vikipedi'de makalesi bulunan hastalıklar; ICD-10 kodları, başvurulacak uzmanlık dalı, belirtiler ve ilaçlar <b>Wikidata</b>'dan (CC0) çevrimdışı olarak derlenmiştir. 🩺 işaretliler uygulamada ayrıntılı kayda sahiptir. Makalenin tam metni internet bağlantısıyla açılır.</p>
+  </div>
+  <div id="wmListe"></div>
+</div>
+
 <div id="modal" hidden><div class="govde"><button id="modalKapat" aria-label="Kapat">✕</button><div id="modalIcerik"></div></div></div>
 
 <footer>İnternet bağlantısı gerektirmez · Veriler <code>js/</code> klasöründedir ve genişletilebilir.</footer>
@@ -167,6 +186,7 @@ footer{font-size:.85rem;color:var(--muted);text-align:center;padding:20px 0}
 <script src="js/detaylar2.js"></script>
 <script src="js/detaylar3.js"></script>
 <script src="js/bitkiler.js"></script>
+<script src="js/wikimed.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

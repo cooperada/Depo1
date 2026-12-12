@@ -1,6 +1,28 @@
 (function () {
   "use strict";
   var S = window.SEMPTOMLAR, H = window.HASTALIKLAR, D = window.DETAYLAR || {}, B = window.BITKILER || [];
+  // WikiMed: Wikidata + Türkçe Vikipedi'den derlenmiş çevrimdışı tıp ansiklopedisi (js/wikimed.js)
+  var WM = window.WIKIMED || [], WME = window.WIKIMED_ESLESME || {}, WMB = window.WIKIMED_BITKI || {};
+  var wmQ = {}; WM.forEach(function (w) { wmQ[w.q] = w; });
+  var qHastalik = {}; Object.keys(WME).forEach(function (ad) { qHastalik[WME[ad]] = ad; });
+  var VIKI = "https://tr.wikipedia.org/wiki/";
+
+  // ICD-10 bölümleri
+  var ICD_BOLUM = [
+    ["A00", "B99", "Enfeksiyon ve parazit hastalıkları"], ["C00", "D48", "Tümörler (neoplazmlar)"], ["D50", "D89", "Kan ve bağışıklık sistemi"],
+    ["E00", "E90", "Endokrin, beslenme ve metabolizma"], ["F00", "F99", "Ruhsal ve davranışsal bozukluklar"], ["G00", "G99", "Sinir sistemi"],
+    ["H00", "H59", "Göz"], ["H60", "H95", "Kulak"], ["I00", "I99", "Dolaşım sistemi"], ["J00", "J99", "Solunum sistemi"],
+    ["K00", "K93", "Sindirim sistemi"], ["L00", "L99", "Deri ve deri altı"], ["M00", "M99", "Kas-iskelet ve bağ dokusu"],
+    ["N00", "N99", "Böbrek, idrar yolları ve üreme"], ["O00", "O99", "Gebelik, doğum ve lohusalık"], ["P00", "P96", "Yenidoğan (perinatal)"],
+    ["Q00", "Q99", "Doğumsal anomaliler"], ["R00", "R99", "Semptom ve bulgular"], ["S00", "T98", "Yaralanma ve zehirlenme"],
+    ["U00", "U99", "Özel kodlar (COVID-19 vb.)"], ["V01", "Y98", "Dış nedenler"], ["Z00", "Z99", "Sağlık durumunu etkileyen faktörler"]];
+  function icdBolum(kod) {
+    var k = (kod || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 3);
+    if (!/^[A-Z]\d\d$/.test(k)) return -1;
+    for (var i = 0; i < ICD_BOLUM.length; i++) if (k >= ICD_BOLUM[i][0] && k <= ICD_BOLUM[i][1]) return i;
+    return -1;
+  }
+  function wmBolum(w) { var kods = w.i || []; for (var i = 0; i < kods.length; i++) { var b = icdBolum(kods[i]); if (b > -1) return b; } return -1; }
   var secili = [];
   var profil = { yas: "yetiskin", cins: "", gebe: false };
   var $ = function (q) { return document.querySelector(q); };
@@ -185,6 +207,7 @@
       '<section><h4>☯️ Geleneksel Çin Tıbbı</h4><p><b>Sendrom:</b> ' + esc(t.sendrom || "—") + '</p><p><b>Klasik formüller:</b></p>' + bitkiListe(t.formuller) + '<p><b>Bitkiler:</b></p>' + bitkiListe(t.bitkiler) +
         (t.akupunktur && t.akupunktur.length ? '<p><b>Akupunktur / akupresür noktaları:</b></p>' + liste(t.akupunktur) : "") + '</section>' +
       '<section><h4>🌿 Dünyadan bitkisel çözümler</h4>' + bitkiListe(h.bitkisel) + '</section>' +
+      wikimedBolum(h) +
       '</div>' +
       '<p class="uyari">⚠️ ' + esc(h.uyari) + '</p>' +
       '</div></details>';
@@ -250,6 +273,33 @@
   }
 
   // --- Bitki rehberi ---
+  function etiketler(arr) { return arr && arr.length ? '<div class="etiketler">' + arr.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join("") + '</div>' : ""; }
+  function vikiLink(u, metin) { return u ? '<a class="viki" href="' + VIKI + esc(u) + '" target="_blank" rel="noopener">📖 ' + esc(metin || "Vikipedi makalesi") + ' ↗</a>' : ""; }
+  function kodlar(w) {
+    var p = [];
+    if (w.i) p.push('<b>ICD-10:</b> ' + w.i.map(esc).join(", "));
+    if (w.m) p.push('<b>MeSH:</b> ' + esc(w.m));
+    return p.length ? '<p class="kodlar">' + p.join(' · ') + '</p>' : "";
+  }
+  function wmIcerik(w) {
+    return (w.d ? '<p><i>' + esc(w.d) + '</i></p>' : "") + kodlar(w) +
+      (w.e ? '<p class="small"><b>İngilizce / uluslararası adı:</b> ' + esc(w.e) + '</p>' : "") +
+      (w.z ? '<p class="small"><b>🏥 Başvurulacak uzmanlık dalı:</b></p>' + etiketler(w.z) : "") +
+      (w.b ? '<p class="small"><b>Belirtiler:</b></p>' + etiketler(w.b) : "") +
+      (w.n ? '<p class="small"><b>Nedenler:</b></p>' + etiketler(w.n) : "") +
+      (w.r ? '<p class="small"><b>Risk faktörleri:</b></p>' + etiketler(w.r) : "") +
+      (w.g ? '<p class="small"><b>Tanı yöntemleri:</b></p>' + etiketler(w.g) : "") +
+      (w.t ? '<p class="small"><b>Tedavi yöntemleri:</b></p>' + etiketler(w.t) : "") +
+      (w.l ? '<p class="small"><b>💊 Kullanılan ilaçlar (etken madde):</b></p>' + etiketler(w.l) : "") +
+      (w.s ? '<p class="small"><b>Üst sınıf:</b> ' + esc(w.s.join(", ")) + '</p>' : "");
+  }
+  function wikimedBolum(h) {
+    var w = wmQ[WME[h.ad]];
+    if (!w) return "";
+    return '<section class="wikimed"><h4>📖 WikiMed – ' + esc(w.a) + '</h4>' + wmIcerik(w) +
+      '<p class="kaynak">' + vikiLink(w.u) + ' <span class="muted">· Veri: Wikidata (CC0) · Makale metni internet bağlantısıyla açılır</span></p></section>';
+  }
+
   function bitkiKart(b, acik) {
     var g = GEBE[b.gebe] || GEBE.dikkat;
     var hs = (bitkiHastalik[b._id] || []).map(function (h) { return h.ad; });
@@ -259,6 +309,7 @@
       '<section><h4>Kullanım şekli</h4><p>' + esc(b.kullanim) + '</p><p><b>Genel doz aralığı:</b> ' + esc(b.doz) + '</p></section>' +
       '<section><h4>⚠️ Dikkat / Etkileşimler</h4>' + liste(b.dikkat) + '</section>' +
       (hs.length ? '<section><h4>Önerildiği durumlar</h4><p class="small">' + esc(hs.join(" · ")) + '</p></section>' : "") +
+      bitkiWiki(b) +
       '</div><p class="uyari small">Dozlar genel bilgi amaçlıdır; çocuk, gebe, yaşlı ve ilaç kullananlarda farklılık gösterir. Kullanmadan önce eczacı/doktora danışın.</p></div></details>';
   }
   function bitkiRehberi() {
@@ -266,6 +317,55 @@
     var l = B.filter(function (b) { return !f || norm([b.ad, b.latin, b.gelenek, b.etki.join(" "), b.es.join(" ")].join(" ")).indexOf(f) > -1; })
       .sort(function (a, b) { return a.ad.localeCompare(b.ad, "tr"); });
     $("#bitkiListe").innerHTML = l.length ? l.map(function (b) { return bitkiKart(b, false); }).join("") : '<p class="muted">Sonuç yok.</p>';
+  }
+
+  function bitkiWiki(b) {
+    var v = WMB[b.ad]; if (!v) return "";
+    return '<section class="wikimed"><h4>📖 WikiMed</h4>' + (v.a ? '<p><b>' + esc(v.a) + '</b> <i class="muted">' + esc(v.l) + '</i></p>' : "") +
+      (v.d ? '<p><i>' + esc(v.d) + '</i></p>' : "") + (v.e ? '<p class="small"><b>İngilizce:</b> ' + esc(v.e) + '</p>' : "") +
+      (v.t ? '<p class="small"><b>Wikidata\'ya göre kullanıldığı durumlar:</b></p>' + etiketler(v.t) : "") +
+      '<p class="kaynak">' + vikiLink(v.u) + '</p></section>';
+  }
+
+  // --- WikiMed ansiklopedisi ---
+  var wmBolumSec = -1, wmSayfa = 60;
+  WM.forEach(function (w) {
+    w._b = wmBolum(w);
+    w._ara = norm([w.a, w.d || "", w.e || "", (w.i || []).join(" "), (w.j || []).join(" "), w.m || "", (w.z || []).join(" "), (w.b || []).join(" "), (w.l || []).join(" "), (w.n || []).join(" ")].join(" "));
+  });
+  function wmKart(w) {
+    var bol = w._b > -1 ? ICD_BOLUM[w._b][2] : "Diğer / sınıflandırılmamış";
+    var ic = qHastalik[w.q];
+    return '<details class="kart wm"><summary><div class="bas"><h3>' + esc(w.a) + (ic ? ' <span class="ic-isaret" title="Uygulamada ayrıntılı kaydı var">🩺</span>' : "") + '</h3>' + (w.i ? '<span class="rozet kod">' + esc(w.i[0]) + '</span>' : "") + '</div>' +
+      '<p class="kat-etiket">' + esc(bol) + (w.z ? ' · ' + esc(w.z.slice(0, 2).join(", ")) : "") + '</p></summary>' +
+      '<div class="icerik">' + wmIcerik(w) +
+      (ic ? '<p><button class="btn" data-gotur="' + esc(ic) + '">🩺 Uygulamadaki ayrıntılı kayda git (tedavi, TÇM, bitkisel)</button></p>' : "") +
+      '<p class="kaynak">' + vikiLink(w.u) + '</p></div></details>';
+  }
+  function wikimed(ek) {
+    if (!WM.length) { $("#wmListe").innerHTML = '<p class="muted">WikiMed verisi bulunamadı (js/wikimed.js).</p>'; return; }
+    if (!ek) wmSayfa = 60;
+    var f = norm($("#wmAra").value);
+    var kelimeler = f ? f.split(" ") : [];
+    var l = WM.filter(function (w) {
+      if (wmBolumSec === -2) { if (w._b !== -1) return false; } else if (wmBolumSec !== -1 && w._b !== wmBolumSec) return false;
+      return kelimeler.every(function (k) { return w._ara.indexOf(k) > -1; });
+    });
+    if (f) l.sort(function (a, b) { var x = norm(a.a).indexOf(f) === 0 ? 0 : 1, y = norm(b.a).indexOf(f) === 0 ? 0 : 1; return x - y || a.a.localeCompare(b.a, "tr"); });
+    $("#wmSay").textContent = l.length + " kayıt" + (l.length > wmSayfa ? " · ilk " + wmSayfa + " gösteriliyor" : "");
+    $("#wmListe").innerHTML = l.length ? l.slice(0, wmSayfa).map(wmKart).join("") +
+      (l.length > wmSayfa ? '<button class="btn ikincil" id="wmDaha">Daha fazla göster</button>' : "") : '<p class="muted">Sonuç yok.</p>';
+  }
+  function wmBolumler() {
+    var say = {}; WM.forEach(function (w) { say[w._b] = (say[w._b] || 0) + 1; });
+    $("#wmBolum").innerHTML = '<option value="-1">Tüm ICD-10 bölümleri (' + WM.length + ')</option>' +
+      ICD_BOLUM.map(function (b, i) { return say[i] ? '<option value="' + i + '">' + b[0][0] + ' · ' + esc(b[2]) + ' (' + say[i] + ')</option>' : ""; }).join("") +
+      (say[-1] ? '<option value="-2">Sınıflandırılmamış (' + say[-1] + ')</option>' : "");
+  }
+  function sekmeAc(id) {
+    $$(".sekme").forEach(function (x) { x.classList.toggle("on", x.getAttribute("data-panel") === id); });
+    $$(".panel").forEach(function (p) { p.hidden = p.id !== id; });
+    window.scrollTo(0, 0);
   }
 
   // --- Modal ---
@@ -306,6 +406,9 @@
   document.addEventListener("click", function (e) {
     var bl = e.target.closest("[data-bitki]");
     if (bl) { e.preventDefault(); e.stopPropagation(); bitkiAc(+bl.getAttribute("data-bitki")); return; }
+    var gt = e.target.closest("[data-gotur]");
+    if (gt) { sekmeAc("pAns"); ansKat = ""; ansKategoriler(); $("#ansAra").value = gt.getAttribute("data-gotur"); ansiklopedi(); var d = $("#ansListe details"); if (d) d.open = true; return; }
+    if (e.target.id === "wmDaha") { wmSayfa += 60; wikimed(true); return; }
     var ak = e.target.closest("[data-anskat]");
     if (ak) { ansKat = ak.getAttribute("data-anskat"); ansKategoriler(); ansiklopedi(); return; }
     if (e.target.id === "modal" || e.target.closest("#modalKapat")) { $("#modal").hidden = true; return; }
@@ -327,6 +430,8 @@
   });
   $("#ansAra").addEventListener("input", ansiklopedi);
   $("#bitkiAra").addEventListener("input", bitkiRehberi);
+  $("#wmAra").addEventListener("input", function () { wikimed(); });
+  $("#wmBolum").addEventListener("change", function () { wmBolumSec = +this.value; wikimed(); });
 
   // Profil
   function profilYansit() {
@@ -341,6 +446,6 @@
     });
   });
 
-  $("#istatistik").textContent = H.length + " hastalık · " + Object.keys(S).length + " semptom · " + B.length + " bitki · tamamen çevrimdışı";
-  yukle(); profilYansit(); ciz(); ansKategoriler(); ansiklopedi(); bitkiRehberi();
+  $("#istatistik").textContent = H.length + " hastalık · " + Object.keys(S).length + " semptom · " + B.length + " bitki" + (WM.length ? " · WikiMed: " + WM.length + " makale" : "") + " · tamamen çevrimdışı";
+  yukle(); profilYansit(); ciz(); ansKategoriler(); ansiklopedi(); bitkiRehberi(); wmBolumler(); wikimed();
 })();
