@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buraq Radyo</title>
+<meta name="claude:search" content="Kişisel bir internet radyosu sayfası: SoundCloud dinleme geçmişi, beğeniler ve günlük öneri listesinden seçilmiş house, UK garage ve dance parçaları karışık sırayla durmadan çalar. Tür, kaynak ve sanatçıya göre süzülür, sıradaki parçalar listelenir. Gece temalı koyu bir radyo istasyonu görünümündedir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0b1a;--bg2:#17142b;--line:#2c2750;--ink:#f3f0ff;--mut:#b3abd6;--acc:#ff5a1f;--vio:#8a6bff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;margin-bottom:18px}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0;font-weight:900}
+h1 b{color:var(--acc)}
+header p{margin:0;color:var(--mut);max-width:60ch}
+h2{font-size:20px;margin:0 0 10px}
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.now{background:radial-gradient(120% 90% at 0% 0%,#3a1f6e 0%,#1b1638 55%,var(--bg2) 100%);border-radius:22px;padding:22px;position:relative;overflow:hidden}
+.eq{display:flex;gap:5px;height:64px;align-items:flex-end;margin-bottom:14px}
+.eq i{flex:1;max-width:14px;background:linear-gradient(var(--acc),var(--vio));border-radius:4px;height:12%;transition:height .3s}
+.on .eq i{animation:b 1.1s ease-in-out infinite alternate}
+@keyframes b{from{height:10%}to{height:100%}}
+@media(prefers-reduced-motion:reduce){.on .eq i{animation:none;height:60%}}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--mut)}
+.live::before{content:"";width:10px;height:10px;border-radius:50%;background:#555}
+.on .live{color:var(--ink)}.on .live::before{background:var(--acc);box-shadow:0 0 0 5px #ff5a1f33}
+#tt{font-size:clamp(24px,4vw,36px);line-height:1.1;font-weight:900;margin:8px 0 4px;overflow-wrap:anywhere}
+#ta{color:var(--mut);margin:0 0 12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tag{font-size:13px;padding:3px 10px;border-radius:99px;background:#ffffff14}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+button,select,.btn{font:inherit;font-size:16px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);min-height:48px;padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#pp{background:var(--acc);border-color:var(--acc);color:#1a0a03;font-weight:900;min-width:150px}
+#w{width:100%;height:166px;border:0;border-radius:12px;display:block;background:#0006}
+.note{font-size:14px;color:var(--mut);margin:12px 0 0}
+#fb{display:none;background:#ff5a1f1f;border:1px solid #ff5a1f66;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15px}
+.fb #fb{display:block}.fb #w{display:none}
+.side{background:var(--bg2);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:8px 14px;border-radius:99px;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--vio);border-color:var(--vio);color:#fff;font-weight:700}
+label{font-size:14px;color:var(--mut);display:block;margin-bottom:6px}
+select{width:100%}
+.cnt{font-size:14px;color:var(--mut)}
+.lists{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+@media(max-width:820px){.lists{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--bg2);border-radius:22px;padding:18px}
+ol,ul{margin:0;padding:0;list-style:none}
+li.r{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+li.r:first-child{border-top:0}
+.n{width:28px;flex:none;color:var(--mut);font-weight:700;text-align:right}
+.r div{flex:1}.r strong{display:block;font-weight:700;overflow-wrap:anywhere}.r span{font-size:14px;color:var(--mut)}
+.r button{min-height:44px;padding:6px 12px;font-size:14px}
+.st a{display:block;text-decoration:none}
+.st small{display:block;font-size:13px;color:var(--mut)}
+footer{margin-top:22px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Buraq <b>Radyo</b></h1>
+<p>SoundCloud geçmişin, beğenilerin ve bugünün Daily Drops listesi karışık sırayla, durmadan.</p>
+</header>
+
+<section class="stage">
+<div class="now" id="now">
+<div class="eq" aria-hidden="true"><i></i><i style="animation-delay:-.4s"></i><i style="animation-delay:-.8s"></i><i style="animation-delay:-.2s"></i><i style="animation-delay:-.6s"></i><i style="animation-delay:-1s"></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.7s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.9s"></i></div>
+<span class="live" id="lv">Yayında değil</span>
+<div id="tt">Başlat'a dokun</div>
+<p id="ta">Liste karıştırıldı, ilk parça hazır.</p>
+<div class="tags" id="tg"></div>
+<div class="ctl">
+<button id="pp" type="button">Başlat</button>
+<button id="nx" type="button">Sonraki</button>
+<button id="sh" type="button">Yeniden karıştır</button>
+</div>
+<iframe id="w" title="SoundCloud oynatıcısı" allow="autoplay" src="about:blank"></iframe>
+<div id="fb">SoundCloud oynatıcısı bu pencerede açılamadı. Kesintisiz dinlemek için aşağıdaki <b>SoundCloud'da sürekli çalan istasyonlar</b> listesinden birini aç ya da sayfayı yenile. Sıradaki listedeki her parçaya dokununca SoundCloud'da açılır.</div>
+<p class="note">Telefonda ekran kapanınca tarayıcı çalmayı durdurabilir. Ekranı açık tutmaya çalışıyorum, durursa Başlat'a yeniden dokun. Çalmazsa oynatıcının içindeki turuncu düğmeye bir kez dokun.</p>
+</div>
+
+<div class="side">
+<div><h2>Kaynak</h2><div class="chips" id="cs"></div></div>
+<div><h2>Tür</h2><div class="chips" id="cg"></div></div>
+<div><label for="ca">Sanatçı</label><select id="ca"></select></div>
+<div class="cnt" id="ct"></div>
+</div>
+</section>
+
+<section class="lists">
+<div class="box"><h2>Sıradakiler</h2><ol id="ql"></ol></div>
+<div class="box st"><h2>SoundCloud'da sürekli çalan istasyonlar</h2><ul id="sl"></ul></div>
+</section>
+
+<footer>Parçalar 13 Aralık 2026'da SoundCloud hesabındaki dinleme geçmişi, beğeniler ve Daily Drops listesinden alındı. Sanatçı istasyonları her açılışta o sanatçının SoundCloud'daki en yeni parçalarından çalar.</footer>
+</div>
+
+<script>
+{
+const S='https://soundcloud.com/';
+const G={H:'House',U:'UK Garage',E:'Dance & EDM',R:'R&B edit',B:'Bass & DnB',X:'Elektronik',M:'Mix & set'};
+const SRC={d:'Daily Drops 13 Ara',g:'Geçmiş',b:'Beğeniler',a:'Sanatçı istasyonu'};
+// [yol, başlık, sanatçı, tür, kaynak]
+const T=[
+['nv911/id-unreleased-skrillex-flowdan','ID (Unreleased) – Skrillex, Flowdan, Fred Again.., MPH','SØLØAGAIN..','B','d'],
+['drinksonmemusic/drinksmas5','How Low Can U Go (Ludacris)','Drinks On Me','H','d'],
+['iamdreamsuite/reverie','Reverie','dreamsuite','H','d'],
+['no-instruction/becking-back-the-funk-blosso','Becking – Back The Funk (Blosso Remix)','NO INSTRUCTION','H','d'],
+['itsjunimusic/forjosh','for josh.v1','Juni','X','d'],
+['seangreentea/vogue','Vogue (seangreentea club edit)','seangreentea','R','d'],
+['bvnquet/the-function-radio-edit','THE FUNCTION (Radio Edit)','BVNQUET','H','d'],
+['cu_rve/forth-banks','Forth Banks','cu.rve','X','d'],
+['lionbabe/oops-oh-my-disco-extended-mix','Oops (Oh My) [Disco Extended Mix]','LION BABE','H','d'],
+['oishimankomusic/vogue-remix','VOGUE (REMIX)','Oishi Manko','R','d'],
+['night-drip/want-it','Want it','Night Drip','U','d'],
+['1981tokyo/witchy-bootleg-remix','Witchy (Bootleg Remix)','1981 Tokyo','R','d'],
+['rythme-brise/lil-saint-louis-smack-that-jungle-edit-1','Lil Saint Louis – SMACK THAT (Jungle Edit)','Rythme Brisé','B','d'],
+['nyckyghost/duppy-bass','DUPPY BASS!','NYCKY GHOST','B','d'],
+['hamdiofficialmusic/hamdidamagereditvip','Damager (Hamdi VIP Edit)','Hamdi','U','d'],
+['darbysounds/skrillex-nero-holdin-on-darby','Skrillex & Nero – Holdin\' On (Darby Remix)','Darby','B','d'],
+['nawtyrecords/liot-watch-me','Liot – Watch Me','Liot','H','d'],
+['joyanonymous/joy-caught-in-the-rain','JOY (Caught In The Rainfall)','Joy Anonymous','X','d'],
+['robusttofficial2/out-of-my-mind-dub','OUT OF MY MIND DUB','ROBUSTT²','U','d'],
+['pearl-quarter/bootyfmvol2','Booty FM Vol 2','Pearl Quarter','M','d'],
+['wbbl/horny-dub-free-download','Horny Dub','WBBL','U','g'],
+['iamdreamsuite/im-god-dreamsuite-melodic-ukg-flip','I\'m God (melodic UKG flip)','dreamsuite','U','g'],
+['iamdreamsuite/holding-on','Holding On','dreamsuite','H','g'],
+['iamdreamsuite/find-you','FIND YOU','dreamsuite','H','g'],
+['iamdreamsuite/sound-check','SOUND CHECK!','dreamsuite','H','g'],
+['priv8numba/priv8-numba-x-jamos-wile-out','Wile Out (priv8 numba X Jamos Remix)','priv8 numba','U','g'],
+['badjokes/saxonbootleg','Chase & Status – Saxon (Badjokes Bootleg)','Badjokes','U','g'],
+['declanknapp/make-you-fight-declan-knapp-1','Make You Fight (Declan Knapp Edit)','Declan Knapp','E','g'],
+['autografmusic/akon-right-now-autograf-remix','Akon – Right Now (Autograf Remix)','Autograf','H','g'],
+['villagersound/k-vamp-1','K-VAMP','Villager','X','g'],
+['tuzzle/bonkers-dub','Bonkers (Tuzzle Dub)','Tuzzle','U','g'],
+['as-98/as98-push-up-dub','Push up dub','AS.98','U','g'],
+['kibsnbit/cum-again-w-junkfooddj-6','w/ JUNKFOODDJ','KIBS','E','g'],
+['papidasilva/papi-da-silva-se-mimi-loco-v1','SE MIMI LOCO','PAPI DA SILVA','H','g'],
+['pivot-672656245/pivot-bad','bad','pivot','E','g'],
+['garageshared/funk-1','FUNK','Mums','U','g'],
+['itsalongstoryshort/dude-dub','DUDE DUB','longstoryshort','H','g'],
+['messiemusic/iykyk','IYKYK','MESSIE','E','g'],
+['user-461690841/vibe-n','vibe & step','eLk.t','X','g'],
+['dylantnr/desert-dub','desert dub','dylantnr','E','g'],
+['pardeaux1/justforme','just for me (pardeaux edit)','PARDEAUX','E','g'],
+['thegalacticeffect/obsession-galactic-effect','obsesión (Galactic Effect Remix)','The Galactic Effect','U','g'],
+['djlockerz/sammy-virji-x-chris-lake-925','Sammy Virji x Chris Lake – 925 (Lockerz Flip)','Lockerz','U','g'],
+['frontlinenetwork/jalen-jones-slam','Jalen Jones – SLAM','FRONTLINE','U','g'],
+['angelanddren/ls005','Live Sessions 005 Mix','ANGEL + DREN','B','g'],
+['twrk/boy-oh-boy-esentrik-2026-twrk','Boy Oh Boy (esentrik VIP edit)','T/W/R/K','X','g'],
+['1981tokyo/sets/tokyo-flipz-vol-iv','TOKYO FLIPZ VOL. IV','1981 Tokyo','R','g'],
+['buzzing-playlists/sets/buzzing-electronic','Buzzing Electronic','SoundCloud','X','g'],
+['iamdreamsuite/mph-raw-dreamsuite-edit-1','MPH – Raw (dreamsuite edit)','dreamsuite','H','b'],
+['haemaerae-228227486/back-to-friends-sombr-ha-ma-ra','Back to Friends (Hämärä Remix)','Hämärä','X','b'],
+['hantrous/rooms-4-demo','room\'s 4 demo','hantrous','X','b'],
+['hantrous/aura-seraphim-symphony-of','aura seraphim – symphony of celestial voices','hantrous','X','b'],
+['hantrous/benny-benassi-satisfaction','Satisfaction (hantrous remix)','hantrous','E','b'],
+['hantrous/leonidass-orijinal-mix','leonidass (orijinal mix)','hantrous','E','b'],
+['hantrous/aleyna-tilki-tan-r-m-intihar-1','Aleyna Tilki – Tanırım İntiharı (hantrous remix)','hantrous','E','b'],
+['annastasia-hejana/ending-the-year-right-final','ending the year right (mix)','clu3','M','b'],
+['adzyymusic/loca','LOCA','adzyy','H','b'],
+['kristine-blond/love-shy','Love Shy','Kristine Blond','U','b'],
+['nikko/ppaarrttyy','PPAARRTTYY','nikko','H','b'],
+['diskwalker/heads-will-roll-x-on-2nite-sc','Heads Will Roll x On 2nite','DiskWalker','E','b'],
+['villagersound/time-moves-slow','TIME MOVES SLOW','Villager','X','b'],
+['esengoartist/kelela-if-we-meet-again-v3','Kelela – If We Meet Again (Esengo Edit)','Esengo','R','b'],
+['dance_system/tinashe-melatonin-l-vis-1990-2','Tinashe – Melatonin (L-Vis 1990 Refix)','L-Vis 1990','R','b'],
+['user-700014732/become-one-1','Become One','JUDE','X','b'],
+['blossosound/chris-lake-skrillex-anita-b','La Noche (Blosso Edition)','Blosso','H','b'],
+['boysmeetbass/damager-clb-edit','Damager (CLB Edit)','Sammy Virji','U','b'],
+['huuesounds/huue-actin-tough-dub','Actin\' Tough Dub','HUUE','U','b'],
+['0989/thebridgehh','Kelela + PinkPantheress – The Bridge (HH Club Shift)','Hunch','R','b'],
+['carlos-guerra-130/gasolina-love-parade-los-edit','Gasolina Love Parade (Løs Vocal Edit)','LØS','H','b'],
+['aliasnew/icryalil','I Cry, Just A Little (ALIAS UKG Flip)','ALIAS','U','b'],
+['d-licieusemusique-records/optikal-duke-boara-no-love-for','No Love For The Bass','Optikal & Duke Boara','H','b'],
+['cdisiac/suck-my-cockiness-cdisiac-club','Club edit','cdisiac','E','b'],
+['iamdreamsuite','En yeni parçaları','dreamsuite','H','a'],
+['drinksonmemusic','En yeni parçaları','Drinks On Me','H','a'],
+['1981tokyo','En yeni parçaları','1981 Tokyo','R','a'],
+['villagersound','En yeni parçaları','Villager','X','a'],
+['esengoartist','En yeni parçaları','Esengo','R','a'],
+['autografmusic','En yeni parçaları','Autograf','H','a'],
+['blossosound','En yeni parçaları','Blosso','H','a'],
+['hantrous','En yeni parçaları','hantrous','E','a'],
+['priv8numba','En yeni parçaları','priv8 numba','U','a'],
+['tuzzle','En yeni parçaları','Tuzzle','U','a'],
+['djlockerz','En yeni parçaları','Lockerz','U','a'],
+['itsalongstoryshort','En yeni parçaları','longstoryshort','H','a'],
+['pardeaux1','En yeni parçaları','PARDEAUX','E','a'],
+['patlok','En yeni parçaları','Pat Lok','H','a']
+];
+const ST=[
+['discover/sets/new-for-you::buraq_ada','Daily Drops','Her gün yenilenir, SoundCloud\'da oturumun açıkken çalar'],
+['discover/sets/weekly::buraq_ada','Weekly Wave','Her hafta yenilenir, oturum gerekir'],
+['1981tokyo/sets/tokyo-flipz-vol-iv','TOKYO FLIPZ VOL. IV','1981 Tokyo'],
+['buzzing-playlists/sets/buzzing-electronic','Buzzing Electronic','SoundCloud listesi'],
+['iamdreamsuite','dreamsuite','En çok dinlediğin sanatçı'],
+['drinksonmemusic','Drinks On Me','House'],
+['esengoartist','Esengo','R&B edit'],
+['djlockerz','Lockerz','UK garage']
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const multi=t=>t[4]==='a'||t[0].includes('/sets/');
+let f={s:'all',g:'all',a:'all'};
+try{Object.assign(f,JSON.parse(localStorage.getItem('buraqRadyo.f')||'{}'))}catch(e){}
+let W=null,ready=false,fallback=false,q=[],i=-1,playing=false,started=false,lock=null,wd=0,errs=0;
+
+function pool(){return T.filter(t=>(f.s==='all'||t[4]===f.s)&&(f.g==='all'||t[3]===f.g)&&(f.a==='all'||t[2]===f.a))}
+function shuf(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function build(){q=shuf(pool());if(!q.length)q=shuf(T);i=-1;showNext();rq()}
+function save(){try{localStorage.setItem('buraqRadyo.f',JSON.stringify(f))}catch(e){}}
+
+function chips(el,map,key){
+  const all=[['all','Hepsi'],...Object.entries(map)];
+  el.innerHTML=all.map(([k,v])=>`<button type="button" data-k="${esc(k)}" aria-pressed="${f[key]===k}">${esc(v)}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;f[key]=b.dataset.k;save();ui();build()};
+}
+function ui(){
+  chips($('cs'),SRC,'s');chips($('cg'),G,'g');
+  const ar=[...new Set(T.map(t=>t[2]))].sort((x,y)=>x.localeCompare(y,'tr'));
+  $('ca').innerHTML='<option value="all">Hepsi</option>'+ar.map(a=>`<option value="${esc(a)}"${f.a===a?' selected':''}>${esc(a)}</option>`).join('');
+  const n=pool().length;$('ct').textContent=n?`${n} kaynak bu seçimde çalıyor.`:'Bu seçimde parça yok, tüm liste çalacak.';
+}
+$('ca').onchange=e=>{f.a=e.target.value;save();ui();build()};
+
+function rq(){
+  const up=q.slice(i+1,i+11);
+  $('ql').innerHTML=up.map((t,k)=>`<li class="r"><span class="n">${k+1}</span><div><strong>${esc(t[1])}</strong><span>${esc(t[2])} · ${esc(G[t[3]])} · ${esc(SRC[t[4]])}</span></div>${fallback?`<a class="btn" href="${S+esc(t[0])}" target="_blank" rel="noopener">Aç</a>`:`<button type="button" data-i="${i+1+k}">Çal</button>`}</li>`).join('');
+}
+$('ql').onclick=e=>{const b=e.target.closest('button[data-i]');if(b)go(+b.dataset.i)};
+$('sl').innerHTML=ST.map(s=>`<li class="r"><div><a href="${S+esc(s[0])}" target="_blank" rel="noopener"><strong>${esc(s[1])}</strong><small>${esc(s[2])}</small></a></div></li>`).join('');
+
+function show(t,title,artist){
+  $('tt').textContent=title||t[1];$('ta').textContent=artist||t[2];
+  $('tg').innerHTML=[G[t[3]],SRC[t[4]]].map(x=>`<span class="tag">${esc(x)}</span>`).join('');
+}
+function showNext(){const t=q[0];if(t){show(t);$('ta').textContent=t[2]+' · ilk sırada'}}
+function setPlay(p){playing=p;$('now').classList.toggle('on',p);$('lv').textContent=p?'Yayında':'Duraklatıldı';$('pp').textContent=p?'Duraklat':'Çal'}
+
+function go(k){
+  if(!ready){toFallback();return}
+  if(k>=q.length){build();k=0}
+  i=k;const t=q[i];show(t);rq();
+  clearTimeout(wd);wd=setTimeout(()=>{if(!playing&&started){errs++;if(errs<6)go(i+1)}},20000);
+  W.load(S+t[0],{auto_play:true,visual:false,show_comments:false,hide_related:true,show_teaser:false,callback:()=>{
+    if(multi(t))W.getSounds(s=>{const n=Math.min(s.length,t[4]==='a'?6:s.length);if(n>1)W.skip(Math.floor(Math.random()*n));else W.play()});else W.play();
+  }});
+}
+function next(){go(i+1)}
+
+async function wake(){try{if('wakeLock' in navigator&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&started)wake()});
+
+$('pp').onclick=()=>{
+  if(fallback||!ready){toFallback();return}
+  wake();
+  if(!started){started=true;go(0);return}
+  W.toggle();
+};
+$('nx').onclick=()=>{if(fallback||!ready){toFallback();return}started=true;wake();next()};
+$('sh').onclick=()=>{build();if(started&&ready)go(0)};
+
+function toFallback(){if(fallback)return;fallback=true;document.body.classList.add('fb');$('lv').textContent='Oynatıcı açılamadı';rq()}
+
+function init(){
+  const first=q[0]||T[0];
+  $('w').src='https://w.soundcloud.com/player/?url='+encodeURIComponent(S+first[0])+'&auto_play=false&visual=false&show_comments=false&hide_related=true';
+  const s=document.createElement('script');
+  s.src='https://w.soundcloud.com/player/api.js';
+  s.onerror=toFallback;
+  s.onload=()=>{
+    try{
+      W=SC.Widget($('w'));const E=SC.Widget.Events;
+      W.bind(E.READY,()=>{ready=true});
+      W.bind(E.PLAY,()=>{setPlay(true);errs=0;clearTimeout(wd);W.getCurrentSound(x=>{if(x&&q[i])show(q[i],x.title,x.user&&x.user.username)})});
+      W.bind(E.PAUSE,()=>setPlay(false));
+      W.bind(E.FINISH,()=>{if(started)next()});
+      W.bind(E.ERROR,()=>{if(started){errs++;if(errs<6)next()}});
+    }catch(e){toFallback()}
+  };
+  document.head.appendChild(s);
+  setTimeout(()=>{if(!ready)toFallback()},10000);
+}
+ui();build();init();
+}
+</script>
+</body>
+</html>
