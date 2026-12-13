@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Katkı Tarayıcı</title>
+<meta name="claude:search" content="Gıda ürünlerinin barkodunu kamerayla, fotoğrafla ya da elle girerek okutan bir katkı maddesi analiz uygulaması. Ürünün katkılarını renkli zarar puanıyla, vegan, helal, gluten ve laktoz uygunluğunu, kan şekeri ve kolesterol etkisi tahminini ve günlük tüketim sınırını gösterir. Sonunda yeşilden kırmızıya bir puanla tüket, az tüket ya da tüketme önerisi verir. Barkod okuyucu, gıda etiketi ve E kodu rehberi gibi çalışır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#121417;--mute:#5b616b;--line:#e3e5e8;--card:#f4f5f6;--sun:#ffd23f;--sunink:#121417}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#121417,#eef0f2);--mute:light-dark(#5b616b,#a3a9b3);--line:light-dark(#e3e5e8,#2b3038);--card:light-dark(#f4f5f6,#1b1f25)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(22px,3.4vw,30px)}h3{font-size:18px}
+p{margin:0}
+button,.btn{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button.pri,.btn.pri{background:var(--ink);color:var(--bg)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label.chip:focus-within{outline:3px solid #2f7cf6;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.brand svg{width:34px;height:34px}
+.hero{background:var(--sun);color:var(--sunink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);padding-block:clamp(24px,4vw,48px);align-items:center}
+.hero p.lead{font-size:18px;margin-top:14px;max-width:34ch}
+.hero .btn,.hero button{border-color:var(--sunink);color:var(--sunink)}
+.hero .pri{background:var(--sunink);color:var(--sun)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.codebox{display:flex;gap:8px;margin-top:16px;max-width:460px}
+.codebox input{border-color:var(--sunink);background:#fff;color:#121417;letter-spacing:.04em}
+.vf{position:relative;aspect-ratio:4/3;border-radius:22px;background:#121417;overflow:hidden;display:grid;place-items:center;color:#cfd3d8}
+.vf video,.vf canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vf .c{position:absolute;width:56px;height:56px;border:5px solid var(--sun)}
+.vf .c1{top:18px;left:18px;border-right:0;border-bottom:0;border-radius:10px 0 0 0}.vf .c2{top:18px;right:18px;border-left:0;border-bottom:0;border-radius:0 10px 0 0}.vf .c3{bottom:18px;left:18px;border-right:0;border-top:0;border-radius:0 0 0 10px}.vf .c4{bottom:18px;right:18px;border-left:0;border-top:0;border-radius:0 0 10px 0}
+.vf .laser{position:absolute;left:12%;right:12%;top:50%;height:3px;background:#ff3b3b;box-shadow:0 0 12px #ff3b3b;animation:sw 2.2s ease-in-out infinite}
+@keyframes sw{0%,100%{transform:translateY(-70px)}50%{transform:translateY(70px)}}
+@media (prefers-reduced-motion:reduce){.vf .laser{animation:none}}
+.vf .bars{display:flex;gap:4px;align-items:stretch;height:46%}
+.vf .bars i{display:block;background:#e9ecef;border-radius:1px}
+.vf .msg{position:absolute;bottom:22px;left:22px;right:22px;text-align:center;font-size:14px;color:#cfd3d8}
+.vf .stop{position:absolute;top:18px;left:50%;transform:translateX(-50%);background:#121417cc;color:#fff;border-color:#fff;min-height:40px;padding:6px 14px}
+.status{margin-top:14px;font-weight:600;min-height:1.5em}
+.status.err{color:#8b0f0f}
+main section{padding-block:clamp(24px,4vw,44px)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px)}
+.card{background:var(--card);border-radius:18px;padding:clamp(16px,2.6vw,24px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+label.chip{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:500;user-select:none}
+label.chip input{position:absolute;opacity:0;width:1px;height:1px}
+label.chip:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.muted{color:var(--mute)}
+.small{font-size:14px}
+.hist{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.hist button{width:100%;justify-content:space-between;border:0;background:var(--bg);border-radius:12px;text-align:start;padding:10px 14px;font-weight:500}
+.dot{display:inline-grid;place-items:center;min-width:38px;height:30px;border-radius:9px;color:#fff;font-weight:800;font-size:14px;padding:0 6px}
+/* sonuç */
+.vband{color:#fff}
+.vband .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:center;padding-block:clamp(24px,4vw,44px)}
+.score{font-size:clamp(76px,14vw,140px);font-weight:800;line-height:.9;letter-spacing:-.03em}
+.score small{font-size:.28em;font-weight:600;letter-spacing:0;opacity:.85}
+.vband h2{font-size:clamp(28px,5vw,46px)}
+.vband .pname{font-size:18px;opacity:.95;margin-bottom:8px}
+.scale{position:relative;margin-top:18px;height:18px;border-radius:999px;background:linear-gradient(90deg,#d62828 0 20%,#f26b1d 20% 40%,#f2b705 40% 60%,#7cb518 60% 80%,#1a9a4b 80%);box-shadow:inset 0 0 0 2px #ffffff88}
+.scale b{position:absolute;top:-7px;width:6px;height:32px;margin-left:-3px;background:#fff;border-radius:3px;box-shadow:0 0 0 2px #121417}
+.scalel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));font-size:13px;margin-top:8px;opacity:.95}
+.scalel span{text-align:center}
+.vband .sub{margin-top:12px;font-size:15px;opacity:.95}
+.vband button{border-color:#fff;color:#fff}
+.vband .pri{background:#fff;color:#121417}
+.sec{margin-top:clamp(28px,4vw,40px)}
+.sec>h2{margin-bottom:6px}
+.sec>p.muted{margin-bottom:14px}
+.adds{display:grid;gap:10px}
+.add{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;background:var(--card);border-radius:16px;padding:14px 16px}
+.add .code{display:grid;place-items:center;min-width:72px;height:56px;border-radius:12px;color:#fff;font-weight:800;font-size:17px;padding:0 8px}
+.add h3{font-size:17px}
+.hbar{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin:8px 0 6px;max-width:320px}
+.hbar i{height:9px;border-radius:3px;background:var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:13px;border-radius:999px;padding:3px 10px;background:var(--bg);border:1px solid var(--line)}
+.tag.bad{background:#d62828;color:#fff;border-color:#d62828}
+.tag.mid{background:#f2b705;color:#121417;border-color:#f2b705}
+.tag.ok{background:#1a9a4b;color:#fff;border-color:#1a9a4b}
+.fit{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.fit div{background:var(--card);border-radius:14px;padding:12px 14px;border-left:8px solid var(--line)}
+.fit b{display:block}
+.fit .y{border-left-color:#1a9a4b}.fit .m{border-left-color:#f2b705}.fit .n{border-left-color:#d62828}
+.big{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1}
+.rows{display:grid;gap:10px;margin-top:12px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.track{height:14px;border-radius:999px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;border-radius:999px}
+.row .v{text-align:end;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:end}
+.warn{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.warn li{border-radius:12px;padding:10px 14px;font-weight:500;background:var(--card);border-left:8px solid #f2b705}
+.warn li.l3{border-left-color:#d62828}.warn li.l1{border-left-color:#7cb518}
+.minus{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.minus li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}
+.disc{font-size:14px;color:var(--mute);margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px}
+.form label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.thumbs img{width:84px;height:84px;object-fit:cover;border-radius:10px}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+[hidden]{display:none!important}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.vband .wrap{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:6.5em minmax(0,1fr) 4em;font-size:14px}table{font-size:13px}.add .code{min-width:60px;height:48px;font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap top">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#ffd23f"/><g fill="#121417"><rect x="8" y="10" width="3" height="20"/><rect x="13" y="10" width="1.5" height="20"/><rect x="16.5" y="10" width="3" height="20"/><rect x="21.5" y="10" width="1.5" height="20"/><rect x="25" y="10" width="2" height="20"/><rect x="29" y="10" width="3" height="20"/></g></svg>Katkı Tarayıcı</div>
+  <button id="bNew" hidden>Yeni tarama</button>
+</div>
+
+<div id="vHome">
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Barkodu okut, içindekileri renkli puanla gör</h1>
+      <p class="lead">Ürün bilgileri barkod numarasıyla Open Food Facts veritabanından gelir. Katkı maddelerinin zararı, vegan ve helal uygunluğu, kan şekeri ve kolesterol etkisi ve tüketim önerisi tek ekranda.</p>
+      <div class="acts">
+        <button class="pri" id="bLive">Kamerayı aç ve tara</button>
+        <label class="btn" for="fBar">Fotoğrafla oku</label>
+      </div>
+      <input id="fBar" type="file" accept="image/*" capture="environment" hidden>
+      <form class="codebox" id="codeForm" autocomplete="off">
+        <input id="code" inputmode="numeric" placeholder="Barkod numarasını yaz" aria-label="Barkod numarası">
+        <button class="pri" type="submit">Göster</button>
+      </form>
+      <p class="status" id="st" role="status"></p>
+    </div>
+    <div class="vf" id="vf">
+      <div class="bars" aria-hidden="true" id="fakeBars"></div>
+      <video id="vid" playsinline muted hidden></video>
+      <span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span>
+      <span class="laser" aria-hidden="true"></span>
+      <button class="stop" id="bStop" hidden>Kamerayı kapat</button>
+      <p class="msg" id="vfMsg">Barkodu çerçeveye ortalayın, net ve yakın çekin.</p>
+    </div>
+  </div></div>
+
+  <main class="wrap">
+    <section class="grid2">
+      <div class="card">
+        <h2>Sağlık profilim</h2>
+        <p class="muted small" style="margin-top:6px">Seçtiklerin puanı ve uyarıları sana göre ayarlar. Bu cihazda saklanır.</p>
+        <div class="chips" id="condChips"></div>
+        <h3 style="margin-top:18px">Beslenme tercihim</h3>
+        <div class="chips" id="dietChips"></div>
+        <label class="small" style="display:grid;gap:4px;margin-top:16px;max-width:220px;font-weight:600">Vücut ağırlığı (kg)
+          <input id="weight" type="number" min="5" max="250" inputmode="decimal" value="70"></label>
+      </div>
+      <div class="card">
+        <h2>Son taramalar</h2>
+        <p class="muted small" style="margin-top:6px" id="histEmpty">Henüz tarama yok. İlk ürünü okuttuğunda burada görünür.</p>
+        <ul class="hist" id="hist"></ul>
+      </div>
+    </section>
+    <p class="small muted" style="padding:8px 0 32px">Ürün verileri <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a> topluluğundan gelir (ODbL lisansı). Bulunamayan ürünleri elle girersen yalnızca bu cihazda saklanır.</p>
+  </main>
+</div>
+
+<main class="wrap" id="vEntry" hidden>
+  <section>
+    <h2 id="eTitle">Bu ürün henüz kayıtlı değil</h2>
+    <p class="muted" style="margin-top:8px" id="eSub">Ambalajın içindekiler ve besin değerleri kısmının fotoğrafını çek; bilgileri senin için okuyayım. İstersen elle de girebilirsin.</p>
+    <div class="card sec" id="photoCard">
+      <h3>Etiket fotoğrafları</h3>
+      <p class="muted small">Ön yüz, içindekiler ve besin değerleri tablosu. Birden fazla fotoğraf ekleyebilirsin.</p>
+      <div class="acts" style="margin-top:12px">
+        <label class="btn" for="fLab">Fotoğraf çek</label>
+        <label class="btn" for="fLab2">Galeriden seç</label>
+        <button class="pri" id="bRead" disabled>Etiketi oku</button>
+      </div>
+      <input id="fLab" type="file" accept="image/*" capture="environment" hidden>
+      <input id="fLab2" type="file" accept="image/*" multiple hidden>
+      <div class="thumbs" id="thumbs"></div>
+      <p class="status" id="rSt" role="status"></p>
+    </div>
+    <form id="pForm" class="sec" autocomplete="off">
+      <div class="form">
+        <label>Barkod<input id="pCode" readonly></label>
+        <label>Ürün adı<input id="pName" required></label>
+        <label>Marka<input id="pBrand"></label>
+        <label>Net miktar (g veya ml)<input id="pQty" inputmode="decimal"></label>
+      </div>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" id="pLiquid">İçecek / sıvı (ml)</label>
+        <label class="chip"><input type="checkbox" id="pPet">Evcil hayvan maması</label>
+        <label class="chip"><input type="checkbox" id="pHalal">Pakette helal ibaresi var</label>
+      </div>
+      <label class="small" style="display:grid;gap:4px;margin-top:14px;font-weight:600">İçindekiler (ambalajdaki gibi)
+        <textarea id="pIng" placeholder="Örnek: Buğday unu, şeker, bitkisel yağ (palm), emülgatör (E471), kabartıcı (sodyum bikarbonat), tuz..."></textarea></label>
+      <h3 class="sec" style="margin-top:20px">Besin değerleri (100 g veya 100 ml için)</h3>
+      <div class="form" style="margin-top:10px" id="nFields"></div>
+      <div class="acts">
+        <button class="pri" type="submit">Kaydet ve analiz et</button>
+        <button type="button" id="bCancel">Vazgeç</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<div id="vRes" hidden>
+  <div class="vband" id="vband"></div>
+  <main class="wrap" id="resBody"></main>
+</div>
+
+<script src="zxing.min.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
