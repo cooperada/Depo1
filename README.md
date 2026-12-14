@@ -1,9 +1,9 @@
-# 🌿 Semptom Rehberi (Çevrimdışı)
+# ⚕️ Medic-Destek (eski adıyla Semptom Rehberi)
 
 Semptomlarınızı girdiğinizde olası hastalıkları; nedenleri, risk faktörlerini, tanı yöntemlerini, modern tıp yaklaşımını, korunma ve beslenme önerilerini, **Geleneksel Çin Tıbbı** (sendrom, klasik formüller, bitkiler, akupunktur noktaları) ve **dünyadan bitkisel çözümleri** gösteren, internet gerektirmeyen bir program.
 
 ## Kullanım
-1. `index.html` dosyasını herhangi bir tarayıcıda açın (kurulum/internet gerekmez). Telefona tek dosya aktarmak için `semptom-rehberi-tek-dosya.html` kullanılabilir.
+1. `index.html` dosyasını herhangi bir tarayıcıda açın (kurulum/internet gerekmez). Telefona tek dosya aktarmak için `medic-destek-tek-dosya.html` kullanılabilir (`node tools/tek_dosya.js` ile yeniden üretilir).
 2. **Profil** (yaş grubu, cinsiyet, gebelik) seçin – cinsiyete özgü hastalıklar filtrelenir, gebelikte kullanılmaması gereken bitkiler ⛔ ile işaretlenir.
 3. Semptomları girin: arama kutusu, serbest cümle ("3 gündür ateşim var, boğazım ağrıyor") veya kategori listesi.
 4. Sonuçlar uyum yüzdesine göre sıralanır. **"Sonuçları daraltın"** ve **"Sizde bunlar da var mı?"** önerileriyle tek dokunuşla semptom ekleyip olasılıkları netleştirin.
@@ -29,6 +29,24 @@ Semptomlarınızı girdiğinizde olası hastalıkları; nedenleri, risk faktörl
 | `tools/eslestir.js`, `tools/elle_eslesme.json` | Uygulama hastalıklarını Wikidata kayıtlarıyla eşleştirme |
 | `tools/wikimed_derle.js` | `js/wikimed.js` dosyasını üretir |
 | `js/app.js` | Eşleştirme, puanlama ve arayüz mantığı |
+
+## Medic-Destek eklemeleri
+Her hastalık kartında sekmeler:
+- **💊 Tedavi & ilaçlar:** tedavi seçeneklerinin kanıta dayalı özeti, kılavuzlardaki basamak sırasıyla ilaç ve etken maddeler (reçeteli / reçetesiz / hastanede), yenilikçi ve araştırma aşamasındaki yaklaşımlar. Doz verilmez.
+- **🧪 Tetkik & görseller:** kan, idrar, görüntüleme (radyoloji) ve diğer test bulguları referans aralıklarıyla; Wikimedia Commons'tan özgür lisanslı karşılaştırma görselleri (yazar ve lisansıyla, canlı yüklenir); Radiopaedia ve DermNet bağlantıları; kendi fotoğrafını cihazda yan yana karşılaştırma.
+- **🌏 Geleneksel tıp:** Japon Kampo, İsveç/İskandinav halk tıbbı, Orta Asya (İbn Sina, Kazak, Özbek, Kırgız) ve Lokman Hekim geleneği; her satırda kanıt düzeyi (A–D) ve risk/etkileşim notu.
+- **📚 Kaynaklar & makaleler:** MedlinePlus, StatPearls, MSD Manuals, Radiopaedia, DermNet, PubMed, Cochrane Library ve WikiMed (MDWiki) bağlantıları; PubMed'den (yedek: Europe PMC) son 5 yılın sistematik derlemeleri, RKÇ'leri ve Cochrane derlemeleri canlı listelenir.
+
+Yeni **🧪 Tetkik Karşılaştır** sekmesi: tahlil değerlerini girin; referans dışı olanlar işaretlenir ve bu bulguları içeren hastalık kayıtları listelenir.
+
+| Dosya | İçerik |
+|---|---|
+| `js/medic1-5.js` | Hastalık başına tedavi özeti, ilaçlar, yeni yaklaşımlar, tetkikler, görsel arama terimleri, geleneksel tıp |
+| `js/medic-ortak.js` | Laboratuvar referans aralıkları ve kaynak bağlantıları |
+| `js/medic-ui.js` | Kart sekmeleri, canlı görsel/makale yükleme, Tetkik Karşılaştır |
+| `tools/tek_dosya.js` | Tek dosya sürümünü üretir |
+
+Temel bilgiler internetsiz çalışır; görseller ve makaleler internet bağlantısıyla yüklenir. Bilgiler genel bilgi amaçlıdır; tanı ve tedavi için doktor veya eczacıya başvurun.
 
 ## WikiMed verisini güncelleme
 İnternet bağlantısı olan bir bilgisayarda:

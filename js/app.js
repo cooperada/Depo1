@@ -25,6 +25,9 @@
   function wmBolum(w) { var kods = w.i || []; for (var i = 0; i < kods.length; i++) { var b = icdBolum(kods[i]); if (b > -1) return b; } return -1; }
   var secili = [];
   var profil = { yas: "yetiskin", cins: "", gebe: false };
+  H.forEach(function (h, i) { h._i = i; });
+  window.medicProfil = function () { return profil; };
+  var MUI = window.MedicUI || { sekmeBar: function () { return ""; }, init: function () {}, profilDegisti: function () {} };
   var $ = function (q) { return document.querySelector(q); };
   var $$ = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
 
@@ -194,7 +197,7 @@
     return '<details class="kart' + (h.aciliyet === 3 ? " acil" : "") + '"' + (acik ? " open" : "") + '>' +
       '<summary><div class="bas"><h3>' + esc(h.ad) + '</h3><span class="rozet ' + a[1] + '">' + a[0] + '</span></div>' +
       '<p class="kat-etiket">' + esc(h.kat) + (h.cins === "k" ? " · Kadın" : h.cins === "e" ? " · Erkek" : "") + '</p>' + ust + '</summary>' +
-      '<div class="icerik">' +
+      '<div class="icerik">' + MUI.sekmeBar(h) + '<div class="kpane-genel">' +
       '<p>' + esc(h.aciklama) + '</p>' +
       sor +
       '<p class="muted small"><b>Tipik belirtiler:</b> ' + esc(tipik.join(", ")) + '</p>' +
@@ -210,7 +213,7 @@
       wikimedBolum(h) +
       '</div>' +
       '<p class="uyari">⚠️ ' + esc(h.uyari) + '</p>' +
-      '</div></details>';
+      '</div><div class="kpane-dyn" hidden></div></div></details>';
   }
 
   function profilUyari() {
@@ -251,6 +254,7 @@
     $("#sonuclar").innerHTML = !secili.length ? "" : (r.length ? r.map(function (x, i) { return kart(x.h, x, i === 0); }).join("") :
       '<p class="muted">Bu semptom kombinasyonu için veritabanında eşleşme bulunamadı. Daha fazla semptom ekleyin veya bir doktora danışın.</p>');
     $("#sonucBaslik").hidden = !secili.length;
+    if ($("#bosIpucu")) $("#bosIpucu").hidden = !!secili.length;
   }
 
   // --- Ansiklopedi ---
@@ -442,10 +446,10 @@
     $(q).addEventListener("change", function () {
       profil.yas = $("#pYas").value; profil.cins = $("#pCins").value; profil.gebe = $("#pGebe").checked;
       if (profil.cins === "e" || profil.yas === "cocuk") profil.gebe = false;
-      profilYansit(); ciz();
+      profilYansit(); ciz(); MUI.profilDegisti();
     });
   });
 
-  $("#istatistik").textContent = H.length + " hastalık · " + Object.keys(S).length + " semptom · " + B.length + " bitki" + (WM.length ? " · WikiMed: " + WM.length + " makale" : "") + " · tamamen çevrimdışı";
-  yukle(); profilYansit(); ciz(); ansKategoriler(); ansiklopedi(); bitkiRehberi(); wmBolumler(); wikimed();
+  $("#istatistik").textContent = H.length + " hastalık · " + Object.keys(S).length + " semptom · " + B.length + " bitki" + (WM.length ? " · WikiMed: " + WM.length + " makale" : "") + " · temel bilgiler internetsiz çalışır";
+  yukle(); profilYansit(); ciz(); ansKategoriler(); ansiklopedi(); bitkiRehberi(); wmBolumler(); wikimed(); MUI.init();
 })();
