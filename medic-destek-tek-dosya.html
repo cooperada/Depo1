@@ -10133,27 +10133,39 @@ window.MEDIC = Object.assign(window.MEDIC || {}, {
 
   // ---------- Canlı: Wikimedia Commons görselleri ----------
   var onbellek = {};
-  function commons(terim) {
-    if (onbellek["c:" + terim]) return Promise.resolve(onbellek["c:" + terim]);
+  var GENEL = /^(illustration|diagram|histology|normal|image|photo|photograph|picture|medical|disease|syndrome|chronic|acute|lesion|patient|human|clinical|sign|signs|view|with|from|and|the)$/i;
+  function commonsAra(sorgu) {
     var u = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=40" +
-      "&gsrsearch=" + encodeURIComponent(terim + " filetype:bitmap") +
+      "&gsrsearch=" + encodeURIComponent(sorgu + " filetype:bitmap") +
       "&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=480&iiextmetadatafilter=LicenseShortName|Artist|ImageDescription|ObjectName|LicenseUrl";
     return fetch(u).then(function (r) { return r.json(); }).then(function (j) {
       var p = (j.query && j.query.pages) || {};
-      var l = Object.keys(p).map(function (k) { return p[k]; }).sort(function (a, b) { return (a.index || 0) - (b.index || 0); }).map(function (x) {
+      return Object.keys(p).map(function (k) { return p[k]; }).sort(function (a, b) { return (a.index || 0) - (b.index || 0); }).map(function (x) {
         var ii = (x.imageinfo || [])[0] || {}, md = ii.extmetadata || {};
         var v = function (k) { return md[k] ? duzMetin(md[k].value) : ""; };
-        return { baslik: v("ObjectName") || x.title.replace(/^File:/, "").replace(/\.[a-z]+$/i, ""), aciklama: v("ImageDescription"), yazar: v("Artist"), lisans: v("LicenseShortName"), thumb: ii.thumburl, buyuk: ii.url, sayfa: ii.descriptionurl };
-      }).filter(function (x) {
-        // Lisansı belli olmayanları, adil kullanımı ve tam metin aramasının getirdiği eski kitap taramalarını ayıkla
-        return x.thumb && x.lisans && !/fair use/i.test(x.lisans) &&
-          !/Internet Archive Book Images/i.test(x.yazar) && !/\(\d{10,}\)\s*$/.test(x.baslik);
+        return { dosya: x.title, baslik: v("ObjectName") || x.title.replace(/^File:/, "").replace(/\.[a-z]+$/i, ""), aciklama: v("ImageDescription"), yazar: v("Artist"), lisans: v("LicenseShortName"), thumb: ii.thumburl, buyuk: ii.url, sayfa: ii.descriptionurl };
       });
-      // Başlığında arama sözcükleri geçenleri öne al
-      var kel = terim.toLowerCase().split(/[^a-z0-9çğıöşü]+/i).filter(function (w) { return w.length > 3; });
-      l.forEach(function (x, i) { var b = (x.baslik + " " + x.sayfa).toLowerCase(); x._p = kel.filter(function (w) { return b.indexOf(w) >= 0; }).length; x._i = i; });
-      var ilgili = l.filter(function (x) { return x._p > 0; });
-      l = (ilgili.length >= 3 ? ilgili : l).sort(function (a, b) { return b._p - a._p || a._i - b._i; }).slice(0, 12);
+    });
+  }
+  function commons(terim) {
+    if (onbellek["c:" + terim]) return Promise.resolve(onbellek["c:" + terim]);
+    var kel = terim.toLowerCase().split(/[^a-z0-9çğıöşü-]+/i).filter(function (w) { return w.length > 2 && !GENEL.test(w); });
+    var ana = kel.slice().sort(function (a, b) { return b.length - a.length; }).slice(0, 2);
+    // Tam metin araması taranmış kitap/dergi sayfalarını da getirdiği için dosya adında hastalık sözcüğü geçenleri alıyoruz
+    var istekler = [commonsAra(terim)];
+    if (ana.length) istekler.unshift(commonsAra(ana.map(function (w) { return "intitle:" + w; }).join(" ")));
+    return Promise.all(istekler.map(function (p) { return p.catch(function () { return null; }); })).then(function (sonuclar) {
+      if (sonuclar.every(function (x) { return x === null; })) throw new Error("ağ");
+      var gor = {}, l = [];
+      sonuclar.forEach(function (liste) { (liste || []).forEach(function (x) { if (!gor[x.dosya]) { gor[x.dosya] = 1; l.push(x); } }); });
+      l = l.filter(function (x) {
+        if (!x.thumb || !x.lisans || /fair use/i.test(x.lisans)) return false;
+        if (/Internet Archive Book Images/i.test(x.yazar) || /\(\d{10,}\)/.test(x.dosya) || /\(page[ _]\d+\)|DPLA/i.test(x.dosya)) return false;
+        var b = x.dosya.toLowerCase();
+        x._p = kel.filter(function (w) { return b.indexOf(w) >= 0; }).length;
+        return kel.length ? x._p > 0 : true;
+      });
+      l = l.map(function (x, i) { x._i = i; return x; }).sort(function (a, b) { return b._p - a._p || a._i - b._i; }).slice(0, 12);
       onbellek["c:" + terim] = l; return l;
     });
   }
