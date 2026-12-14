@@ -10196,10 +10196,13 @@ window.MEDIC = Object.assign(window.MEDIC || {}, {
     var anahtar = "m:" + mesh;
     if (onbellek[anahtar]) return Promise.resolve(onbellek[anahtar]);
     var tur = ' AND (systematic[sb] OR "randomized controlled trial"[pt])', donem = ' AND ' + (yil - 5) + ':3000[dp]';
-    var p = pubmedAra('"' + mesh + '"[MeSH Terms]' + tur + donem, 8).then(function (l) {
-      return l.length ? l : pubmedAra('"' + en + '"[Title/Abstract]' + tur + donem, 8);
-    }).then(function (l) {
-      return pubmedAra('("' + mesh + '"[MeSH Terms] OR "' + en + '"[Title/Abstract]) AND "Cochrane Database Syst Rev"[jour]', 5).then(function (c) { return { son: l, cochrane: c, kaynak: "PubMed" }; });
+    // Önce hastalığın tam adı (başlık/özet), az sonuç çıkarsa ana konu MeSH başlığı (alt başlıklara genişletmeden)
+    var dar = '"' + en + '"[Title/Abstract]', genis = '("' + en + '"[Title/Abstract] OR "' + mesh + '"[Majr:NoExp])';
+    function ikiAsama(ek, adet) {
+      return pubmedAra(dar + ek, adet).then(function (l) { return l.length >= 3 ? l : pubmedAra(genis + ek, adet).then(function (g) { return g.length ? g : l; }); });
+    }
+    var p = ikiAsama(tur + donem, 8).then(function (l) {
+      return ikiAsama(' AND "Cochrane Database Syst Rev"[jour]', 5).then(function (c) { return { son: l, cochrane: c, kaynak: "PubMed" }; });
     }).catch(function () {
       var q = '"' + en + '" AND (PUB_TYPE:"systematic-review" OR PUB_TYPE:"Randomized Controlled Trial") AND PUB_YEAR:[' + (yil - 5) + ' TO ' + yil + ']';
       return europePmc(q, 8).then(function (l) {
