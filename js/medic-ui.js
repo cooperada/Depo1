@@ -108,7 +108,7 @@
   var onbellek = {};
   function commons(terim) {
     if (onbellek["c:" + terim]) return Promise.resolve(onbellek["c:" + terim]);
-    var u = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12" +
+    var u = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=40" +
       "&gsrsearch=" + encodeURIComponent(terim + " filetype:bitmap") +
       "&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=480&iiextmetadatafilter=LicenseShortName|Artist|ImageDescription|ObjectName|LicenseUrl";
     return fetch(u).then(function (r) { return r.json(); }).then(function (j) {
@@ -117,7 +117,16 @@
         var ii = (x.imageinfo || [])[0] || {}, md = ii.extmetadata || {};
         var v = function (k) { return md[k] ? duzMetin(md[k].value) : ""; };
         return { baslik: v("ObjectName") || x.title.replace(/^File:/, "").replace(/\.[a-z]+$/i, ""), aciklama: v("ImageDescription"), yazar: v("Artist"), lisans: v("LicenseShortName"), thumb: ii.thumburl, buyuk: ii.url, sayfa: ii.descriptionurl };
-      }).filter(function (x) { return x.thumb && x.lisans && !/fair use/i.test(x.lisans); });
+      }).filter(function (x) {
+        // Lisansı belli olmayanları, adil kullanımı ve tam metin aramasının getirdiği eski kitap taramalarını ayıkla
+        return x.thumb && x.lisans && !/fair use/i.test(x.lisans) &&
+          !/Internet Archive Book Images/i.test(x.yazar) && !/\(\d{10,}\)\s*$/.test(x.baslik);
+      });
+      // Başlığında arama sözcükleri geçenleri öne al
+      var kel = terim.toLowerCase().split(/[^a-z0-9çğıöşü]+/i).filter(function (w) { return w.length > 3; });
+      l.forEach(function (x, i) { var b = (x.baslik + " " + x.sayfa).toLowerCase(); x._p = kel.filter(function (w) { return b.indexOf(w) >= 0; }).length; x._i = i; });
+      var ilgili = l.filter(function (x) { return x._p > 0; });
+      l = (ilgili.length >= 3 ? ilgili : l).sort(function (a, b) { return b._p - a._p || a._i - b._i; }).slice(0, 12);
       onbellek["c:" + terim] = l; return l;
     });
   }
