@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aile Göç Hikâyesi</title>
+<meta name="description" content="Soy ağacınızdan aile tarihi raporu ve Türkçe seslendirmeli göç haritası videosu üreten, tarayıcıda çalışan sayfa.">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Aile Göç Hikâyesi</h1>
+    <p class="sub">Soy ağacınızdan aile tarihi raporu ve Türkçe seslendirmeli göç haritası. Her şey bu tarayıcıda çalışır; aile adları hiçbir yere gönderilmez.</p>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="agac" class="on">1 · Soy ağacı</button>
+    <button role="tab" data-tab="yerler">2 · Yerler ve bulgular</button>
+    <button role="tab" data-tab="rapor">3 · Rapor</button>
+    <button role="tab" data-tab="video">4 · Harita videosu</button>
+  </nav>
+</header>
+
+<main>
+<!-- 1. SOY AĞACI -->
+<section id="agac" class="tab on">
+  <div class="card">
+    <h2>Ağacı yükleyin ya da yazın</h2>
+    <div class="row wrap">
+      <button id="btnOrnek" class="primary">Örnek aileyi aç</button>
+      <label class="btn">e-Devlet PDF'i<input type="file" id="fPdf" accept=".pdf,application/pdf" hidden></label>
+      <label class="btn">GEDCOM (.ged)<input type="file" id="fGed" accept=".ged,.gedcom,text/plain" hidden></label>
+      <label class="btn">familytree.json<input type="file" id="fJson" accept=".json,application/json" hidden></label>
+      <button id="btnBos">Boş ağaçla başla</button>
+      <span class="grow"></span>
+      <button id="btnTreeDl">Ağacı indir</button>
+    </div>
+    <p class="hint">e-Devlet'te "Alt-Üst Soy Bilgisi Sorgulama" ekranından aldığınız PDF'i seçebilirsiniz. Dosya okunur ama bilgisayarınızdan çıkmaz. Örnek aile kurgusaldır.</p>
+    <div id="treeMsg"></div>
+  </div>
+
+  <div class="card">
+    <div class="row wrap">
+      <h2 class="grow">Kişiler</h2>
+      <label>Hikâye kimin? <select id="selSubject"></select></label>
+      <button id="btnAddPerson">Kişi ekle</button>
+    </div>
+    <div class="tablewrap"><table id="tblPeople" class="grid"></table></div>
+    <p class="hint">Doğum tarihi için yalnız yıl yazmanız yeterli (ör. 1925). Ölüm boşsa kişi yaşıyor sayılır. "Sonra yaşadığı yer" doğduğu yerden başka bir şehre taşındıysa işe yarar; taşınma haritada yol olarak çizilir.</p>
+  </div>
+
+  <div class="card two">
+    <div>
+      <div class="row"><h2 class="grow">Evlilikler</h2><button id="btnAddMarriage">Ekle</button></div>
+      <div id="lstMarriage"></div>
+    </div>
+    <div>
+      <div class="row"><h2 class="grow">Ailede anlatılanlar</h2><button id="btnAddOral">Ekle</button></div>
+      <div id="lstOral"></div>
+      <p class="hint">Ör. "1924'te tek bir sandıkla vapura binip İzmir'e gelmişler." Hikâyede "Ailede anlatılana göre" diye okunur.</p>
+    </div>
+  </div>
+  <div class="card"><h2>Kontrol</h2><div id="validate"></div></div>
+</section>
+
+<!-- 2. YERLER -->
+<section id="yerler" class="tab">
+  <div class="card">
+    <div class="row wrap">
+      <h2 class="grow">Yerler</h2>
+      <button id="btnGeoAll">Bulunamayan yerleri internette ara</button>
+      <button id="btnWikiAll">Yerlerin Vikipedi özetlerini al</button>
+      <label class="btn">dossier.json yükle<input type="file" id="fDossier" accept=".json" hidden></label>
+      <button id="btnDossierDl">dossier.json indir</button>
+    </div>
+    <p class="hint">Yer adlarının çoğu sayfanın kendi listesinden bulunur. Bulunamayanlar için OpenStreetMap'e, özetler için Türkçe Vikipedi'ye <b>yalnızca yer adı</b> gönderilir. İsterseniz koordinatı elle de yazabilirsiniz.</p>
+    <div id="lstPlaces"></div>
+  </div>
+</section>
+
+<!-- 3. RAPOR -->
+<section id="rapor" class="tab">
+  <div class="card">
+    <div class="row wrap">
+      <label class="grow">Başlık <input id="inTitle" type="text"></label>
+      <button id="btnRepRefresh">Yenile</button>
+      <button id="btnRepDl" class="primary">Raporu indir (HTML)</button>
+      <button id="btnRepPrint">Yazdır / PDF</button>
+    </div>
+    <label>Kısa açıklama <input id="inSummary" type="text"></label>
+  </div>
+  <iframe id="frRep" title="Aile tarihi raporu"></iframe>
+</section>
+
+<!-- 4. VİDEO -->
+<section id="video" class="tab">
+  <div class="vid">
+    <div class="stage">
+      <canvas id="cv" width="1280" height="720"></canvas>
+      <div class="row wrap ctl">
+        <button id="btnPrev" title="Önceki sahne">◀︎</button>
+        <button id="btnPlay" class="primary">▶︎ Oynat</button>
+        <button id="btnNext" title="Sonraki sahne">▶︎▶︎</button>
+        <select id="selScene"></select>
+        <span class="grow"></span>
+        <label><input type="checkbox" id="chkSpeak" checked> Seslendir</label>
+        <select id="selVoice"></select>
+        <label>Hız <select id="selRate"><option>0.9</option><option selected>1</option><option>1.1</option><option>1.2</option></select></label>
+        <select id="selFormat"><option value="h">Yatay 16:9</option><option value="v">Dikey 9:16</option></select>
+      </div>
+      <div class="card rec">
+        <div class="row wrap">
+          <button id="btnRec" class="primary">● Videoyu kaydet</button>
+          <label><input type="checkbox" id="chkMic"> Mikrofonu da kaydet</label>
+          <span id="recState" class="grow"></span>
+        </div>
+        <div id="recOut" class="row wrap"></div>
+        <p class="hint">Kayıt baştan sona oynatır ve ekrandaki haritayı videoya çevirir. Bu sekme kayıt bitene kadar açık ve önde kalmalı. Tarayıcının okuma sesi video dosyasına giremez; anlatım ekranda altyazı olarak görünür. Sesli video için "Mikrofonu da kaydet"i seçip anlatımı hoparlörden dinletebilir ya da kendi sesinizle okuyabilirsiniz. Altyazı dosyası (.vtt) da indirilebilir.</p>
+      </div>
+      <p id="voiceNote" class="hint"></p>
+    </div>
+    <aside class="scenes card">
+      <div class="row wrap">
+        <h2 class="grow">Hikâye</h2>
+        <button id="btnRegen" title="Soy ağacından yeniden oluştur">Yeniden oluştur</button>
+      </div>
+      <div class="row wrap small">
+        <label class="btn">Orijinal video verisi<input type="file" id="fVideo" accept=".json,.tsv" multiple hidden></label>
+        <button id="btnVideoDl">video-data indir</button>
+        <button id="btnTxtDl">Anlatım metni</button>
+      </div>
+      <p class="hint">Satırları buradan düzeltebilirsiniz. "Yeniden oluştur" düzeltmeleri siler.</p>
+      <div id="lstScenes"></div>
+    </aside>
+  </div>
+  <div id="imgPicker" class="card" hidden>
+    <div class="row wrap"><h2 class="grow">Fotoğraf ekle: <span id="pickScene"></span></h2><button id="btnPickClose">Kapat</button></div>
+    <div class="row"><input id="inImgQ" type="text" class="grow"><button id="btnImgQ">Wikimedia Commons'ta ara</button></div>
+    <p class="hint">Yalnızca arama sözcükleri gönderilir. Commons'taki görseller özgür lisanslıdır; seçtiğiniz görselin yazarı ve lisansı videonun sonunda yazılır.</p>
+    <div id="imgRes" class="imgres"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <details>
+    <summary>Bu sayfa nedir, orijinalden farkı ne?</summary>
+    <p>Bu sayfa, Fatih Kadir Akın'ın MIT lisanslı <a href="https://github.com/f/family-migration-story" rel="noopener">family-migration-story</a> projesinin tarayıcıda çalışan bir uyarlamasıdır. Orijinali bir Claude Code becerisidir: Claude arşivleri ve kaynakları araştırır, raporu yazar, videoyu Remotion ile üretir ve Türkçe sesi bilgisayarda yerel bir modelle (yazgı-tts) seslendirir.</p>
+    <ul>
+      <li><b>Araştırma:</b> Burada yapay zekâ araştırması yok. Yerlerin geçmişi için sayfada hazır bir tarih olayları listesi, isteğe bağlı Vikipedi özetleri ve sizin eklediğiniz bulgular kullanılır. Orijinal becerinin ürettiği dossier.json'ı da yükleyebilirsiniz.</li>
+      <li><b>Ses:</b> Anlatımı tarayıcının kendi Türkçe sesi okur. Bu ses kaydedilen videoya giremez; video altyazılıdır, sesi isterseniz mikrofonla eklenir.</li>
+      <li><b>Video:</b> Harita canvas üzerinde çizilir ve tarayıcının ekran kaydıyla MP4 ya da WebM olarak indirilir. Orijinal skill'in ürettiği video verisi (src/data klasöründeki JSON dosyaları) burada da oynatılabilir.</li>
+      <li><b>Taşınmalar:</b> Kayıt yoksa, ebeveynin doğduğu yer ile çocuğun doğduğu yer farklıysa taşınma çıkarılır ve "büyük olasılıkla" diye anlatılır. Noktalı yollar temsilidir.</li>
+    </ul>
+    <p>Harita: Natural Earth (world-atlas, bugünkü sınırlar). Yer arama: © OpenStreetMap katkıcıları (Nominatim). Özetler: Vikipedi, CC BY-SA. PDF okuma: pdf.js. Lisanslar: <a href="ornek/ORIGINAL-LICENSE.txt">orijinal proje (MIT)</a>, <a href="lib/world-atlas-LICENSE.txt">world-atlas</a>, <a href="lib/topojson-client-LICENSE.txt">topojson-client</a>, <a href="lib/pdfjs-LICENSE.txt">pdf.js</a>.</p>
+  </details>
+</footer>
+<div id="toast" role="status"></div>
+
+<script src="lib/topojson-client.min.js"></script>
+<script src="js/gazetteer.js"></script>
+<script src="js/history.js"></script>
+<script src="js/tree.js"></script>
+<script src="js/story.js"></script>
+<script src="js/player.js"></script>
+<script src="js/report.js"></script>
+<script src="js/edevlet.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
